@@ -1,0 +1,298 @@
+{
+  "meta": {
+    "title": "Mini Örnek Ders — Üç Kart",
+    "slug": "mini",
+    "brandAr": "سالي",
+    "brandTr": "Küçük Prenses · Mini Örnek",
+    "lesson": "Örnek · Üç Kart",
+    "updated": "2026-11-12",
+    "sources": [
+      "küçük-prenses-öğretim-paneli.html (kart 2 ve 3)",
+      "docs/ornek-kart-kalip-ifade.html",
+      "examples/mini-research.md"
+    ],
+    "notes": [
+      "Üç kartlık çalışan örnek: fiil, kalıp ve isim."
+    ]
+  },
+  "lines": [
+    {
+      "n": 1,
+      "ar": "أَسْأَلُكِ أَنْ تُعْطِيَهَا اهْتِمَامَكِ الْخَاصَّ، وَأَنْ <mark>تُرَاعِيَ</mark> ظُرُوفَهَا أَيْضًا.",
+      "tr": "Senden ona özel ilgi göstermeni ve aynı zamanda şartlarını gözetmeni rica ediyorum."
+    },
+    {
+      "n": 2,
+      "ar": "لَكِنَّ الْبَلْدَةَ بَعِيدَةٌ جِدًّا، لِذَا <mark>مِنَ الْأَفْضَلِ أَلَّا تَأْخُذِي</mark> طِفْلَتَكِ مَعَكِ.",
+      "tr": "Ama kasaba çok uzak; bu yüzden çocuğunu yanına almaman daha iyi olur."
+    },
+    {
+      "n": 3,
+      "ar": "وَوَصَلَتْنَا رَسَائِلُ شُكْرٍ مِنَ الْأَهَالِي عَلَى <mark>عِنَايَتِنَا</mark> الْفَائِقَةِ بِهِنَّ.",
+      "tr": "Velilerden, onlara gösterdiğimiz üstün özen dolayısıyla teşekkür mektupları aldık."
+    }
+  ],
+  "cards": [
+    {
+      "num": 1,
+      "kind": "verb",
+      "word": "رَاعَى / يُرَاعِي",
+      "short": "رَاعَى",
+      "badge": "Fiil (III. Bab)",
+      "color": "#7c3aed",
+      "line": 1,
+      "sentence": {
+        "ar": "أَسْأَلُكِ أَنْ تُعْطِيَهَا اهْتِمَامَكِ الْخَاصَّ، وَأَنْ <mark>تُرَاعِيَ</mark> ظُرُوفَهَا أَيْضًا.",
+        "tr": "Senden ona özel ilgi göstermeni ve aynı zamanda şartlarını gözetmeni rica ediyorum."
+      },
+      "sarf": [
+        {"label": "Mazi", "value": "رَاعَى"},
+        {"label": "Muzari", "value": "يُرَاعِي"},
+        {"label": "Masdar", "value": "مُرَاعَاة"}
+      ],
+      "root": "ر-ع-ي",
+      "sarfNote": "III. bab; مُرَاعَاة masdarı. Kök: ر-ع-ي.",
+      "meaning": {
+        "ar": "أَنْ يُلَاحِظَ الشَّخْصَ وَيُرَاقِبَ أَمْرَهُ وَيَحْتَرِمَ مَشَاعِرَهُ وَظُرُوفَهُ.",
+        "tr": "Birini gözetmek, durumunu kollamak; duygularını ve şartlarını dikkate almak.",
+        "syn": "لَاحَظَ / رَاقَبَ / اِحْتَرَمَ",
+        "ant": "أَهْمَلَ / تَجَاهَلَ"
+      },
+      "harf": {
+        "chips": [],
+        "note": "Genellikle doğrudan mef'ul alır: رَاعَى ظُرُوفَهَا. لَا يُرَاعِي إِلَيْهِ = ona hiç aldırmaz, yüzüne bile bakmaz."
+      },
+      "note": "III. babdandır. “Dikkate almak, kollamak, gönlünü yapmak, kulak vermek” anlamları vardır. Metinde “şartlarını gözetmek” anlamındadır.",
+      "examples": [
+        {
+          "level": "A2",
+          "ar": "يَجِبُ أَنْ تُرَاعِيَ مَشَاعِرَ صَدِيقِكَ.",
+          "tr": "Arkadaşının duygularını gözetmelisin."
+        },
+        {
+          "level": "B1",
+          "ar": "يُرَاعِي الْمُعَلِّمُ الْفُرُوقَ الْفَرْدِيَّةَ بَيْنَ الطُّلَّابِ فِي الصَّفِّ.",
+          "tr": "Öğretmen sınıftaki öğrenciler arasındaki bireysel farklılıkları gözetir."
+        },
+        {
+          "level": "B2",
+          "ar": "تُلْزِمُ الْقَوَانِينُ الْجَدِيدَةُ الشَّرِكَاتِ بِمُرَاعَاةِ الشَّرَائِطِ الْبِيئِيَّةِ.",
+          "tr": "Yeni yasalar şirketleri çevre koşullarını gözetmekle yükümlü kılar."
+        }
+      ],
+      "senses": [
+        {
+          "ar": "أَنْ يُرَاقِبَ مَصِيرَ الْأَمْرِ وَيَنْظُرَ فِي عَوَاقِبِهِ.",
+          "tr": "İşin sonunu gözetmek, sonuçlarını hesaba katmak.",
+          "exampleAr": "قَبْلَ أَنْ يَتَّخِذَ الْقَرَارَ، رَاعَى الْأَمْرَ بِدِقَّةٍ وَتَجَنَّبَ الْمَخَاطِرَ.",
+          "exampleTr": "Karar vermeden önce işin sonunu dikkatle gözetti ve risklerden kaçındı."
+        },
+        {
+          "ar": "أَنْ يَأْخُذَ تَقَالِيدَ أَهْلِهِ بِعَيْنِ الِاعْتِبَارِ.",
+          "tr": "Ailesinin geleneklerini dikkate almak.",
+          "exampleAr": "رَاعَى تَقَالِيدَ أُسْرَتِهِ عِنْدَمَا اخْتَارَ اسْمَ ابْنِهِ.",
+          "exampleTr": "Oğlunun adını seçerken ailesinin geleneklerini dikkate aldı."
+        },
+        {
+          "ar": "أَنْ يُصْغِيَ إِلَى الشَّخْصِ وَيَسْتَمِعَ إِلَى حَدِيثِهِ.",
+          "tr": "Birine kulak vermek, can kulağıyla dinlemek.",
+          "exampleAr": "رَاعَى الْجَالِسُونَ سَمْعَهُمْ لِحَدِيثِ الضَّيْفِ.",
+          "exampleTr": "Oturanlar, misafirin sözüne can kulağıyla kulak verdiler."
+        }
+      ],
+      "extras": [
+        {
+          "tag": "basın",
+          "ar": "دَعَتِ الْمُنَظَّمَةُ إِلَى مُرَاعَاةِ حُقُوقِ الْإِنْسَانِ فِي الْمَنَاطِقِ الْمُنْكُوبَةِ.",
+          "tr": "Örgüt, felaket bölgelerinde insan haklarının gözetilmesi çağrısında bulundu.",
+          "src": ""
+        },
+        {
+          "tag": "ayet",
+          "ar": "فَمَا رَعَوْهَا حَقَّ رِعَايَتِهَا",
+          "tr": "Ona gereği gibi riayet etmediler.",
+          "src": "Hadîd 57:27"
+        }
+      ],
+      "info": [
+        {
+          "ar": "رَاعَى / رَعَى",
+          "tr": "Kök: ر-ع-ي · رَاعَى (III. bab) ile رَعَى (I. bab) aynı köktendir. Ortak anlam: gözetmek, kollamak, himaye etmek."
+        }
+      ],
+      "questions": [
+        {"level": "A2", "ar": "هَلْ تُرَاعِي كِبَارَ السِّنِّ فِي الْحَافِلَةِ؟"},
+        {"level": "B1", "ar": "كَيْفَ تُرَاعِي الظُّرُوفَ الصَّعْبَةَ لِأَصْدِقَائِكَ فِي الْعَمَلِ؟"}
+      ]
+    },
+    {
+      "num": 2,
+      "kind": "pattern",
+      "word": "مِنَ الْأَفْضَلِ أَنْ / أَلَّا",
+      "short": "مِنَ الْأَفْضَلِ",
+      "badge": "Kalıp İfade · Tavsiye",
+      "color": "#1e40af",
+      "line": 2,
+      "sentence": {
+        "ar": "لَكِنَّ الْبَلْدَةَ بَعِيدَةٌ جِدًّا، لِذَا <mark>مِنَ الْأَفْضَلِ أَلَّا تَأْخُذِي</mark> طِفْلَتَكِ مَعَكِ.",
+        "tr": "Ama kasaba çok uzak; bu yüzden çocuğunu yanına almaman daha iyi olur."
+      },
+      "structure": {
+        "positive": {
+          "formula": ["مِنَ الْأَفْضَلِ", "أَنْ", "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ"],
+          "example": "مِنَ الْأَفْضَلِ أَنْ تَسْتَرِيحَ.",
+          "tr": "Dinlenmen daha iyi olur."
+        },
+        "negative": {
+          "formula": ["مِنَ الْأَفْضَلِ", "أَلَّا", "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ"],
+          "example": "مِنَ الْأَفْضَلِ أَلَّا تَتَأَخَّرَ.",
+          "tr": "Gecikmemen daha iyi olur."
+        },
+        "note": "أَلَّا = أَنْ + لَا"
+      },
+      "meaning": {
+        "ar": "تَرْكِيبٌ يُفِيدُ النَّصِيحَةَ وَالتَّرْجِيحَ: مِنَ الْأَفْضَلِ أَنْ تَفْعَلَ شَيْئًا، أَوْ أَلَّا تَفْعَلَهُ.",
+        "tr": "Bir şeyi yapmanın ya da yapmamanın daha iyi olacağını söyleme kalıbı: “...-men daha iyi olur” / “...-memen daha iyi olur”.",
+        "syn": "مِنَ الْأَحْسَنِ أَنْ / مِنَ الْأَجْدَرِ أَنْ",
+        "ant": ""
+      },
+      "harf": {
+        "chips": ["مِنْ", "أَنْ", "أَلَّا"],
+        "rows": [
+          {"edat": "مِنْ", "role": "Harf-i cer; + mecrur isim", "example": "مِنَ الْأَفْضَلِ"},
+          {"edat": "أَنْ", "role": "Masdar ve nasb edatı; + muzari", "example": "أَنْ تَأْخُذِي"},
+          {"edat": "أَلَّا", "role": "أَنْ + لَا; olumsuz fiil yuvası", "example": "أَلَّا تَأْخُذِي"}
+        ],
+        "note": "أَلَّا = أَنْ + لَا"
+      },
+      "note": "Metinde olumsuz şekli geçiyor: مِنَ الْأَفْضَلِ أَلَّا تَأْخُذِي. Olumlu karşılığı مِنَ الْأَفْضَلِ أَنْ تَأْخُذِي olur. Kalıp emir değil, tavsiyedir.",
+      "examples": [
+        {
+          "level": "A2",
+          "form": "negative",
+          "ar": "مِنَ الْأَفْضَلِ أَلَّا تَخْرُجَ بِدُونِ مِظَلَّةٍ.",
+          "tr": "Şemsiyesiz çıkmaman daha iyi olur."
+        },
+        {
+          "level": "B1",
+          "form": "negative",
+          "ar": "مِنَ الْأَفْضَلِ أَلَّا تَتَّخِذَ قَرَارًا سَرِيعًا حَتَّى تَهْدَأَ.",
+          "tr": "Sakinleşene kadar acele karar vermemen daha iyi olur."
+        },
+        {
+          "level": "A2",
+          "form": "positive",
+          "ar": "مِنَ الْأَفْضَلِ أَنْ تَلْبَسَ مِعْطَفًا ثَقِيلًا.",
+          "tr": "Kalın bir palto giymen daha iyi olur."
+        },
+        {
+          "level": "B1",
+          "form": "positive",
+          "ar": "مِنَ الْأَفْضَلِ أَنْ تُرَاجِعَ الْكَلِمَاتِ قَبْلَ الْحِصَّةِ.",
+          "tr": "Ders öncesi kelimeleri gözden geçirmen daha iyi olur."
+        }
+      ],
+      "senses": [
+        {
+          "ar": "أَنْ يَكُونَ فِعْلُ شَيْءٍ أَفْضَلَ وَأَحْسَنَ فِي نَظَرِ الْمُتَكَلِّمِ.",
+          "tr": "Bir şeyi yapmanın daha iyi ve daha uygun olduğunu söylemek.",
+          "exampleAr": "مِنَ الْأَفْضَلِ أَنْ تَسْأَلَ الْمُعَلِّمَ عِنْدَمَا لَا تَفْهَمُ.",
+          "exampleTr": "Anlamadığında öğretmene sorman daha iyi olur."
+        },
+        {
+          "ar": "أَنْ يَكُونَ تَرْكُ فِعْلِ شَيْءٍ أَفْضَلَ، وَيُصَاغُ بِأَلَّا.",
+          "tr": "Bir şeyi yapmamanın daha iyi olduğunu söylemek; أَلَّا ile kurulur.",
+          "exampleAr": "مِنَ الْأَفْضَلِ أَلَّا تَسْتَعْجِلَ فِي الْإِجَابَةِ.",
+          "exampleTr": "Cevabında acele etmemen daha iyi olur."
+        }
+      ],
+      "questions": [
+        {"level": "A2", "ar": "مَا مِنَ الْأَفْضَلِ أَنْ نَفْعَلَهُ فِي الْعُطْلَةِ؟"}
+      ]
+    },
+    {
+      "num": 3,
+      "kind": "noun",
+      "word": "عِنَايَة (عَنَى / يَعْنِي)",
+      "short": "عِنَايَة",
+      "badge": "İsim / Masdar (kök: عَنَى)",
+      "color": "#db2777",
+      "line": 3,
+      "sentence": {
+        "ar": "وَوَصَلَتْنَا رَسَائِلُ شُكْرٍ مِنَ الْأَهَالِي عَلَى <mark>عِنَايَتِنَا</mark> الْفَائِقَةِ بِهِنَّ.",
+        "tr": "Velilerden, onlara gösterdiğimiz üstün özen dolayısıyla teşekkür mektupları aldık."
+      },
+      "sarf": [
+        {"label": "Mazi", "value": "عَنَى"},
+        {"label": "Muzari", "value": "يَعْنِي"},
+        {"label": "Masdar", "value": "عِنَايَة"}
+      ],
+      "root": "ع-ن-ي",
+      "sarfNote": "Masdar; عَنَى / يَعْنِي (يَائِيّ) kökünden gelir.",
+      "meaning": {
+        "ar": "الِاهْتِمَامُ الشَّدِيدُ بِشَخْصٍ أَوْ شَيْءٍ وَالْحِرْصُ عَلَى رِعَايَتِهِ.",
+        "tr": "Bir kişiye veya şeye gösterilen yoğun ilgi, özen ve bakım.",
+        "syn": "اِهْتِمَام / رِعَايَة",
+        "ant": "إِهْمَال / تَقْصِير"
+      },
+      "harf": {
+        "chips": ["بِـ"],
+        "note": "Bir şeye veya kimseye özen göstermek: الْعِنَايَةُ بِالشَّيْءِ / الْعِنَايَةُ بِالصِّحَّةِ."
+      },
+      "note": "عِنَايَة, عَنَى / يَعْنِي (يَائِيّ) kökünden gelir. Aynı harflerle yazılan عَنَا / يَعْنُو (وَاوِيّ) kökü ise “boyun eğmek” alanına aittir; karıştırılmamalıdır.",
+      "examples": [
+        {
+          "level": "A2",
+          "ar": "تَحْتَاجُ الْأَزْهَارُ إِلَى عِنَايَةٍ يَوْمِيَّةٍ.",
+          "tr": "Çiçeklerin günlük bakıma ihtiyacı var."
+        },
+        {
+          "level": "B1",
+          "ar": "يُقَدِّمُ الْمُسْتَشْفَى عِنَايَةً طِبِّيَّةً مُمْتَازَةً لِلْمَرْضَى.",
+          "tr": "Hastane, hastalara mükemmel bir tıbbi bakım sunuyor."
+        },
+        {
+          "level": "B2",
+          "ar": "تُولِي الْحُكُومَةُ تَطْوِيرَ التَّعْلِيمِ الرَّقْمِيِّ عِنَايَةً بَالِغَةً.",
+          "tr": "Hükümet, dijital eğitimin geliştirilmesine son derece büyük bir özen gösteriyor."
+        }
+      ],
+      "senses": [
+        {
+          "ar": "أَنْ يَشْغَلَ الْأَمْرُ الشَّخْصَ وَيُهِمَّهُ.",
+          "tr": "Bir işin onu meşgul etmesi, derdine düşürmesi.",
+          "exampleAr": "عَنَاهُ مَرَضُ ابْنِهِ فَلَمْ يَنَمْ طُولَ اللَّيْلِ.",
+          "exampleTr": "Oğlunun hastalığı onu derdine düşürdü; gece boyunca uyuyamadı."
+        },
+        {
+          "ar": "أَنْ يَقْصِدَ الشَّخْصُ بِكَلَامِهِ مَعْنًى مُعَيَّنًا.",
+          "tr": "Bir şeyi kastetmek, onu demek istemek.",
+          "exampleAr": "مَا عَنَيْتُ بِكَلَامِي أَنْ أُؤْذِيَكَ، بَلْ أَرَدْتُ نُصْحَكَ.",
+          "exampleTr": "Sözümle seni incitmeyi kastetmedim; sadece sana nasihat etmek istedim."
+        }
+      ],
+      "extras": [
+        {
+          "tag": "basın",
+          "ar": "نُقِلَ الْمُصَابُ إِلَى غُرْفَةِ الْعِنَايَةِ الْمُرَكَّزَةِ بَعْدَ الْحَادِثِ.",
+          "tr": "Yaralı, kazanın ardından yoğun bakım odasına kaldırıldı.",
+          "src": ""
+        }
+      ],
+      "info": [
+        {
+          "ar": "عِنَايَة / عَنَى",
+          "tr": "Sözlük bloğu hem عِنَايَة hem de kök fiili عَنَى için verilen maddeleri birlikte gösterir; uydurma anlam eklenmemiştir."
+        },
+        {
+          "ar": "عِنَايَة",
+          "tr": "Kök uyarısı: ع-ن-ي (يَائِيّ) ve ع-ن-و (وَاوِيّ) aynı harflerle yazılır; عِنَايَة يَائِيّ kökten gelir."
+        }
+      ],
+      "questions": [
+        {"level": "A2", "ar": "هَلْ تُولِي صِحَّتَكَ عِنَايَةً كَافِيَةً كُلَّ يَوْمٍ؟"},
+        {"level": "B1", "ar": "كَيْفَ يُظْهِرُ الْآبَاءُ الْعِنَايَةَ بِأَبْنَائِهِمْ فِي رَأْيِكَ؟"}
+      ]
+    }
+  ]
+}

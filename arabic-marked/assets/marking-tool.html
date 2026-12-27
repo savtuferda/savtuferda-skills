@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metni Düzelt ve İşaretle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4efe4;--paper:#fffdf8;--ink:#1d2b24;--muted:#6d7a71;
+    --green:#143a2c;--green-2:#1f5540;--gold:#b78a3c;--gold-2:#dcb877;
+    --line:#e6ddca;--shadow:0 12px 32px rgba(20,58,44,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+  .shell{max-width:900px;margin:0 auto;padding:0 18px 48px}
+  header.hero{background:radial-gradient(circle at 12% 0%,#1d5240,transparent 48%),linear-gradient(135deg,#0e2a20,#173f30 60%,#1d4f3b);color:#f6efdd;border-bottom:5px solid var(--gold);padding:34px 18px 30px}
+  .hero-inner{max-width:900px;margin:0 auto}
+  .kicker{margin:0 0 10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#d9c08a;font-weight:600}
+  h1{font-family:"Amiri",serif;font-size:clamp(32px,5vw,50px);line-height:1.15;margin:0 0 8px;color:#fff8e8}
+  .lead{margin:0;color:#dfe9e2;font-size:15px;max-width:700px}
+  .toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(244,239,228,.96);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:0 0 14px 14px;padding:10px 12px;margin:0 0 16px;box-shadow:0 6px 18px rgba(20,58,44,.05)}
+  .toolbar button{font:inherit;font-size:13px;font-weight:600;cursor:pointer;border-radius:999px;padding:7px 12px;border:1px solid var(--green-2);background:var(--paper);color:var(--green);transition:.15s}
+  .toolbar button:hover:not(:disabled){background:#eef4ee}
+  .toolbar button.primary{background:var(--green);border-color:var(--green);color:#f7f1df}
+  .toolbar button.primary:hover:not(:disabled){background:var(--green-2)}
+  .toolbar button:disabled{opacity:.38;cursor:not-allowed}
+  .toolbar button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#f7f1df}
+  .toolbar button[aria-pressed="true"]:hover{background:var(--green-2)}
+  .modes{display:flex;gap:4px;background:#e9e1d1;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .modes button{border:0;border-radius:999px;background:transparent;color:var(--muted);padding:6px 12px}
+  .modes button.active{background:var(--green);color:#f7f1df}
+  #count{margin-left:auto;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+  .hint{margin:0 0 16px;font-size:13.5px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+  .hint b{color:var(--green)}
+  .poem-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;box-shadow:var(--shadow)}
+  .poem-card[hidden],.edit-view[hidden]{display:none!important}
+  #poem{direction:rtl}
+  .line{margin:0 0 4px;font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:26px;line-height:1.95;color:#1b2a22;unicode-bidi:plaintext}
+  .line:last-child{margin-bottom:0}
+  .mark{cursor:pointer;border-radius:4px;padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .mark:hover{outline:2px solid rgba(20,58,44,.28)}
+  .mark:focus-visible{outline:2px solid var(--green-2);outline-offset:2px}
+  .mark.has-note{border-bottom:2px dotted #2c6b52}
+  .mark.has-note::after{content:"•";font-size:.55em;vertical-align:super;margin-inline-start:2px;color:#2c6b52}
+  ::selection{background:rgba(183,138,60,.30)}
+  .note-popover{position:fixed;z-index:20;width:300px;max-width:calc(100vw - 24px);background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 42px rgba(20,58,44,.22);padding:14px}
+  .note-popover label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .note-popover textarea{width:100%;min-height:64px;resize:vertical;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink)}
+  .note-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:10px}
+  .note-actions button{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;border-radius:999px;padding:6px 11px;border:1px solid var(--line);background:#f7f2e7;color:var(--green)}
+  .note-actions button.primary{background:var(--green);border-color:var(--green);color:#f7f1df}
+  .edit-view{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .edit-lead{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+  .edit-lead b{color:var(--green)}
+  #editText{width:100%;min-height:58vh;resize:vertical;display:block;font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:23px;line-height:2.05;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#1b2a22;direction:rtl;text-align:right;unicode-bidi:plaintext}
+  #editText:focus{outline:2px solid rgba(44,107,82,.35);outline-offset:1px}
+  .edit-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .edit-actions button{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;border-radius:999px;padding:9px 15px;border:1px solid var(--line);background:#f7f2e7;color:var(--green)}
+  .edit-actions button.primary{background:var(--green);border-color:var(--green);color:#f7f1df}
+  .edit-actions button:disabled{opacity:.38;cursor:not-allowed}
+  .edit-status{font-size:13px;color:var(--muted);margin-left:auto}
+  .edit-status.warn{color:#9c4536;font-weight:600}
+  .paste-popover{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:25;width:560px;max-width:calc(100vw - 24px);background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 42px rgba(20,58,44,.22);padding:14px}
+  .paste-popover[hidden]{display:none!important}
+  .paste-popover label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .paste-popover textarea{width:100%;min-height:110px;resize:vertical;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);direction:ltr}
+  .paste-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:10px}
+  .paste-actions button{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;border-radius:999px;padding:6px 11px;border:1px solid var(--line);background:#f7f2e7;color:var(--green)}
+  .paste-actions button.primary{background:var(--green);border-color:var(--green);color:#f7f1df}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--green);color:#f7f1df;padding:10px 16px;border-radius:999px;font-size:13.5px;box-shadow:0 12px 30px rgba(20,58,44,.22);opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:calc(100vw - 32px);text-align:center}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .save-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;padding:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--muted)}
+  .save-status{display:flex;align-items:center;gap:7px;font-weight:600;margin-right:auto;min-width:220px}
+  .save-status .dot{width:8px;height:8px;border-radius:50%;background:#b78a3c;box-shadow:0 0 0 3px rgba(183,138,60,.15);flex:0 0 auto}
+  .save-status.ok{color:var(--green)}
+  .save-status.ok .dot{background:#2c8a5e;box-shadow:0 0 0 3px rgba(44,138,94,.15)}
+  .save-status.warn{color:#9c4536}
+  .save-status.warn .dot{background:#b4432f;box-shadow:0 0 0 3px rgba(180,67,47,.15)}
+  .save-strip button{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;border-radius:999px;padding:6px 11px;border:1px solid var(--line);background:#f7f2e7;color:var(--green)}
+  .save-strip button:hover{background:#eef4ee}
+  footer{margin:26px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+  @media (max-width:600px){
+    .toolbar{gap:6px;padding:8px}
+    .toolbar button{font-size:12px;padding:6px 10px}
+    #count{width:100%;margin-left:0;text-align:right}
+    .poem-card,.edit-view{padding:16px}
+    #editText{font-size:21px;padding:12px}
+    .edit-status{margin-left:0;width:100%}
+    .save-status{min-width:100%}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">Metin incelemesi · insan müdahalesi</p>
+    <h1>Metni Düzelt ve İşaretle</h1>
+    <p class="lead">Önce transkriptteki hatalı kelimeleri düzeltin; sonra düzeltilmiş metinde öğretilecek kelimeleri işaretleyin. İki aşama aynı dosyada, iki ayrı veri katmanında tutulur.</p>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="toolbar">
+    <div class="modes" role="tablist" aria-label="Aşamalar">
+      <button type="button" id="modeEdit" role="tab">1 · Metni düzelt</button>
+      <button type="button" id="modeMark" role="tab" class="active">2 · İşaretle</button>
+    </div>
+    <button type="button" id="saveBtn" class="primary" disabled>Kaydet</button>
+    <button type="button" id="copyBtn" disabled>Kopyala</button>
+    <button type="button" id="copySelBtn" title="Seçili kelime veya cümleyi kopyala">Seçimi kopyala</button>
+    <button type="button" id="copyModeBtn" aria-pressed="false" title="Seçimi işaretlemeye çevirmeden kopyala">Kopyalama modu</button>
+    <button type="button" id="corrBtn">Düzeltmeleri indir</button>
+    <button type="button" id="undoBtn" disabled>Geri al</button>
+    <button type="button" id="clearBtn" disabled>Tümünü temizle</button>
+    <span id="count">0 düzeltme · 0 seçim</span>
+  </div>
+
+  <div class="save-strip">
+    <span class="save-status" id="saveStatus"><span class="dot"></span> Otomatik yedek hazırlanıyor…</span>
+    <button type="button" id="manualSaveBtn">Ara kaydet</button>
+    <button type="button" id="backupBtn">Yedek indir</button>
+    <button type="button" id="restoreBtn">Yedek yükle</button>
+    <button type="button" id="copyAllBtn">Metni kopyala</button>
+    <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+  </div>
+
+  <p class="hint" id="hint">
+    <b>İşaretleme:</b> Mause ile hedef kelimeyi seçin. Kopyalamak için <b>Kopyalama modu</b>'nu açın veya not yazarken metni seçin; <b>Ctrl+C</b> / <b>Ctrl+V</b> çalışır.
+    İşaretlemeden önce <b>1 · Metni düzelt</b> sekmesinde transkript hatalarını kontrol edin.
+    Her değişiklik sunucuya ve tarayıcıya otomatik kaydedilir; sayfa kapansa bile aynı adresi açtığınızda çalışma geri gelir.
+  </p>
+
+  <section class="edit-view" id="editView" hidden>
+    <p class="edit-lead">
+      Hatalı kelimeleri doğrudan metinde düzeltin. <b>Her satır bir metin birimi olarak kalmalı</b>;
+      satır sayısı değişmemeli. Uyguladığınızda değişen satırlardaki eski işaretler silinir.
+    </p>
+    <textarea id="editText" dir="rtl" lang="ar" spellcheck="false"></textarea>
+    <div class="edit-actions">
+      <button type="button" id="applyEdit" class="primary">Metni uygula ve işaretlemeye geç</button>
+      <button type="button" id="resetEdit">Orijinal metne dön</button>
+      <button type="button" id="copyTextBtn">Metni kopyala</button>
+      <button type="button" id="pasteTextBtn">Panodan yapıştır</button>
+      <span class="edit-status" id="editStatus"></span>
+    </div>
+  </section>
+
+  <main id="poem" class="poem-card" aria-label="Metin"></main>
+
+  <div id="pastePopover" class="paste-popover" role="dialog" aria-label="Panodan yapıştır" hidden>
+    <label for="pasteArea">Panodaki metni buraya yapıştırın</label>
+    <textarea id="pasteArea" rows="6" placeholder="Ctrl+V ile yapıştırın; olmazsa panoyu bu alana sürükleyin."></textarea>
+    <div class="paste-actions">
+      <button type="button" id="pasteInsert" class="primary">Ekle</button>
+      <button type="button" id="pasteRead">Panodan oku</button>
+      <button type="button" id="pasteCancel">Vazgeç</button>
+    </div>
+  </div>
+
+  <div id="notePopover" class="note-popover" role="dialog" aria-label="İşaret notu" hidden>
+    <label for="noteText">Not</label>
+    <textarea id="noteText" rows="3" placeholder="Bu kelimeyle ilgili not..."></textarea>
+    <div class="note-actions">
+      <button type="button" id="notePaste" title="Panodaki metni nota ekle">Panodan yapıştır</button>
+      <button type="button" id="noteSave" class="primary">Kaydet</button>
+      <button type="button" id="noteRemove">İşareti kaldır</button>
+      <button type="button" id="noteCancel">Vazgeç</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer>Çalışma sunucuya ve tarayıcıya otomatik kaydedilir. Sunucu kapalıysa yalnızca bu tarayıcıda saklanır; <b>Ara kaydet</b> ve <b>Yedek indir</b> ile koruyun. Kaynak metin: text-vocalized.txt</footer>
+</div>
+
+<script>
+const POEM = [
+  "في القدس، أَعني داخلَ السُّور القديمِ،",
+  "أَسيرُ من زَمَنٍ إلى زَمَنٍ بلا ذكرى",
+  "تُصوِّبُني. فإن الأنبياءَ هناك يقتسمون",
+  "تاريخَ المقدَّس... يصعدون إلى السماء",
+  "ويرجعون أَقلَّ إحباطاً وحزناً، فالمحبَّةُ",
+  "والسلام مُقَدَّسَان وقادمان إلى المدينة.",
+  "كنت أَمشي فوق مُنْحَدَرٍ وأَهْجِسُ: كيف",
+  "يختلف الرُّواةُ على كلام الضوء في حَجَرٍ؟",
+  "أَمِنْ حَجَر ٍشحيحِ الضوء تندلعُ الحروبُ؟",
+  "أسير في نومي. أَحملق في منامي. لا",
+  "أرى أحداً ورائي. لا أرى أَحداً أمامي.",
+  "كُلُّ هذا الضوءِ لي. أَمشي. أخفُّ. أطيرُ",
+  "ثم أَصير غيري في التَّجَلِّي. تنبُتُ",
+  "الكلماتُ كالأعشاب من فم أشعيا",
+  "النِّبَويِّ: ((إنْ لم تُؤْمنوا لن تَأْمَنُوا)).",
+  "أَمشي كأنِّي واحدٌ غيْري. وجُرْحي وَرْدَةٌ",
+  "بيضاءُ إنجيليَّةٌ. ويدايَ مثل حمامتَيْنِ",
+  "على الصليب تُحلِّقان وتحملان الأرضَ.",
+  "لا أمشي، أَطيرُ، أَصيرُ غَيْري في",
+  "التجلِّي. لا مكانَ و لا زمان . فمن أَنا؟",
+  "أَنا لا أنا في حضرة المعراج. لكنِّي",
+  "أُفكِّرُ: وَحْدَهُ، كان النبيّ محمِّدٌ",
+  "يتكلِّمُ العربيَّةَ الفُصْحَى. ((وماذا بعد؟))",
+  "ماذا بعد؟ صاحت فجأة جنديّةٌ:",
+  "هُوَ أَنتَ ثانيةً؟ أَلم أَقتلْكَ؟",
+  "قلت: قَتَلْتني... ونسيتُ، مثلك، أن أَموت."
+];
+const ORIGINAL = POEM.slice();
+const PALETTE = ['#ffe8a3', '#cdeccd', '#ffd6cc', '#cfe4ff', '#e6d6ff', '#ffe0f0', '#d8f2ee', '#efe4c8'];
+function textFingerprint(lines) {
+  const s = lines.join('\n');
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+const POEM_ID = textFingerprint(ORIGINAL);
+
+const $ = id => document.getElementById(id);
+const poemEl = $('poem');
+const editView = $('editView');
+const editText = $('editText');
+const editStatus = $('editStatus');
+const countEl = $('count');
+const hintEl = $('hint');
+const saveBtn = $('saveBtn');
+const copyBtn = $('copyBtn');
+const copySelBtn = $('copySelBtn');
+const copyModeBtn = $('copyModeBtn');
+const corrBtn = $('corrBtn');
+const undoBtn = $('undoBtn');
+const clearBtn = $('clearBtn');
+const modeEdit = $('modeEdit');
+const modeMark = $('modeMark');
+const applyEdit = $('applyEdit');
+const resetEdit = $('resetEdit');
+const notePopover = $('notePopover');
+const noteText = $('noteText');
+const toastEl = $('toast');
+const saveStatusEl = $('saveStatus');
+const manualSaveBtn = $('manualSaveBtn');
+const backupBtn = $('backupBtn');
+const restoreBtn = $('restoreBtn');
+const restoreFile = $('restoreFile');
+const copyAllBtn = $('copyAllBtn');
+const copyTextBtn = $('copyTextBtn');
+const pasteTextBtn = $('pasteTextBtn');
+const pastePopover = $('pastePopover');
+const pasteArea = $('pasteArea');
+const pasteInsert = $('pasteInsert');
+const pasteRead = $('pasteRead');
+const pasteCancel = $('pasteCancel');
+
+const QUERY = new URLSearchParams(location.search);
+const LESSON = (QUERY.get('lesson') || window.__LESSON__ || '').trim();
+const STORAGE_KEY = 'siir-isaretleme-v2' + (LESSON ? ':' + LESSON : '');
+const LEGACY_STORAGE_KEY = 'siir-isaretleme-v2';
+const API_BASE = (QUERY.get('api') || (location.protocol === 'http:' || location.protocol === 'https:' ? '' : 'http://127.0.0.1:8766')).replace(/\/$/, '');
+
+const state = { lines: ORIGINAL.slice(), marks: [], corrections: [], colorNext: 0, nextId: 1, undoStack: [], draft: '', savedAt: '', localSavedAt: '' };
+let mode = 'mark';
+let copyMode = false;
+let lastSelectedText = '';
+let suppressClick = false;
+let noteTriggerId = null;
+let toastTimer = null;
+let ready = false;
+let serverOk = null;
+let saveTimer = null;
+let saving = false;
+let pendingSave = false;
+let lastServerSave = '';
+let lastSaveError = '';
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 4200);
+}
+
+function renderAll() {
+  if (!notePopover.hidden) closeNoteEditor();
+  poemEl.innerHTML = '';
+  state.lines.forEach((text, i) => {
+    const p = document.createElement('p');
+    p.className = 'line';
+    p.dataset.line = String(i);
+    p.dir = 'rtl';
+    p.lang = 'ar';
+    const marks = state.marks.filter(m => m.line === i).sort((a, b) => a.start - b.start);
+    let pos = 0;
+    for (const m of marks) {
+      if (m.start > pos) p.appendChild(document.createTextNode(text.slice(pos, m.start)));
+      const span = document.createElement('span');
+      span.className = 'mark';
+      span.dataset.mark = String(m.id);
+      span.style.background = PALETTE[m.color % PALETTE.length];
+      span.textContent = text.slice(m.start, m.end);
+      if (m.note) { span.classList.add('has-note'); span.title = m.note; }
+      span.tabIndex = 0;
+      span.setAttribute('role', 'button');
+      span.setAttribute('aria-haspopup', 'dialog');
+      span.setAttribute('aria-label', span.textContent + (m.note ? ' — not: ' + m.note : ''));
+      p.appendChild(span);
+      pos = m.end;
+    }
+    if (pos < text.length) p.appendChild(document.createTextNode(text.slice(pos)));
+    poemEl.appendChild(p);
+  });
+  updateToolbar();
+}
+
+function updateToolbar() {
+  countEl.textContent = `${state.corrections.length} düzeltme · ${state.marks.length} seçim`;
+  saveBtn.disabled = state.marks.length === 0;
+  copyBtn.disabled = state.marks.length === 0;
+  corrBtn.disabled = false;
+  clearBtn.disabled = state.marks.length === 0;
+  undoBtn.disabled = state.undoStack.length === 0;
+}
+
+function hintText() {
+  if (mode === 'edit') {
+    return '<b>Düzeltme:</b> Hatalı kelimeleri metinde düzeltin; satır sayısını değiştirmeyin. Kopyalamak için metni seçip <b>Ctrl+C</b>, yapıştırmak için <b>Ctrl+V</b> kullanın. Uygulayınca değişen satırlardaki işaretler silinir.';
+  }
+  if (copyMode) {
+    return '<b>Kopyalama modu açık:</b> Metinden istediğiniz kelimeyi veya cümleyi seçin; seçim işaretlenmez. <b>Ctrl+C</b> ile kopyalayın, not alanına <b>Ctrl+V</b> ile yapıştırın. İşaretlemek için modu kapatın.';
+  }
+  return '<b>İşaretleme:</b> Mause ile hedef kelimeyi seçin. Kopyalamak için <b>Kopyalama modu</b>\'nu açın; düz seçim işaretlendiyse <b>Ctrl+C</b> son seçimi kopyalar. Not yazarken metni seçmek yeni işaret oluşturmaz. Renkli parçaya tıklayarak not ekleyebilirsiniz.';
+}
+
+function updateCopyModeUI() {
+  copyModeBtn.setAttribute('aria-pressed', String(copyMode));
+  copyModeBtn.textContent = copyMode ? 'Kopyalama modu: açık' : 'Kopyalama modu';
+}
+
+function setMode(next) {
+  mode = next;
+  const editing = next === 'edit';
+  editView.hidden = !editing;
+  poemEl.hidden = editing;
+  modeEdit.classList.toggle('active', editing);
+  modeMark.classList.toggle('active', !editing);
+  modeEdit.setAttribute('aria-selected', String(editing));
+  modeMark.setAttribute('aria-selected', String(!editing));
+  hintEl.innerHTML = hintText();
+  if (editing) {
+    editText.value = state.draft || state.lines.join('\n');
+    updateEditPreview();
+    editText.focus();
+  } else {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    renderAll();
+  }
+  updateToolbar();
+}
+
+function updateEditPreview() {
+  const next = editText.value.replace(/\r\n/g, '\n').split('\n');
+  if (next.length !== ORIGINAL.length) {
+    editStatus.textContent = `Satır sayısı ${next.length}; ${ORIGINAL.length} olmalı.`;
+    editStatus.classList.add('warn');
+    applyEdit.disabled = true;
+    return;
+  }
+  const changed = [];
+  for (let i = 0; i < next.length; i++) if (next[i] !== state.lines[i]) changed.push(i + 1);
+  applyEdit.disabled = false;
+  editStatus.classList.toggle('warn', false);
+  editStatus.textContent = changed.length
+    ? `${changed.length} satır değişti: ${changed.slice(0, 8).join(', ')}${changed.length > 8 ? '…' : ''}`
+    : 'Değişiklik yok.';
+}
+
+function applyCorrections() {
+  const next = editText.value.replace(/\r\n/g, '\n').split('\n');
+  if (next.length !== ORIGINAL.length) {
+    toast('Satır sayısı değişmemeli. Her metin birimi tek satır olmalı.');
+    return;
+  }
+  const changes = [];
+  const changedLines = [];
+  for (let i = 0; i < next.length; i++) {
+    if (next[i] !== state.lines[i]) {
+      changes.push({ line: i + 1, before: state.lines[i], after: next[i] });
+      changedLines.push(i);
+    }
+  }
+  if (!changes.length) { state.draft = ''; setMode('mark'); toast('Değişiklik yok.'); return; }
+  const removed = state.marks.filter(m => changedLines.includes(m.line)).length;
+  state.lines = next;
+  state.draft = '';
+  state.corrections.push(...changes);
+  state.marks = state.marks.filter(m => !changedLines.includes(m.line));
+  state.undoStack = [];
+  saveMarks();
+  setMode('mark');
+  toast(`${changes.length} satır düzeltildi.` + (removed ? ` ${removed} işaret silindi; yeniden işaretleyin.` : ''));
+}
+
+function resetCorrections() {
+  if (!confirm('Tüm düzeltmeler ve işaretler silinsin, orijinal metne dönülsün mü?')) return;
+  state.lines = ORIGINAL.slice();
+  state.corrections = [];
+  state.marks = [];
+  state.draft = '';
+  state.undoStack = [];
+  saveMarks();
+  setMode('edit');
+  toast('Orijinal metne dönüldü.');
+}
+
+function snapshot() {
+  state.undoStack.push(JSON.parse(JSON.stringify(state.marks)));
+  if (state.undoStack.length > 50) state.undoStack.shift();
+}
+
+function insertMark(line, start, end) {
+  const overlapping = state.marks.filter(m => m.line === line && m.start < end && start < m.end);
+  const merged = {
+    id: state.nextId++,
+    line,
+    start: Math.min(start, ...overlapping.map(m => m.start)),
+    end: Math.max(end, ...overlapping.map(m => m.end)),
+    color: state.colorNext % PALETTE.length
+  };
+  const notes = [...new Set(overlapping.map(m => (m.note || '').trim()).filter(Boolean))];
+  if (notes.length) merged.note = notes.join(' / ');
+  state.colorNext++;
+  state.marks = state.marks.filter(m => !overlapping.includes(m));
+  state.marks.push(merged);
+  return merged;
+}
+
+function offsetInLine(lineEl, node, offset) {
+  const r = document.createRange();
+  r.selectNodeContents(lineEl);
+  r.setEnd(node, offset);
+  return r.toString().length;
+}
+
+function markFromSelection(sel) {
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return [];
+  const range = sel.getRangeAt(0);
+  if (!poemEl.contains(range.commonAncestorContainer)) return [];
+  const segments = [];
+  poemEl.querySelectorAll('.line').forEach(lineEl => {
+    if (!range.intersectsNode(lineEl)) return;
+    let start = 0;
+    let end = lineEl.textContent.length;
+    if (lineEl.contains(range.startContainer)) start = offsetInLine(lineEl, range.startContainer, range.startOffset);
+    if (lineEl.contains(range.endContainer)) end = offsetInLine(lineEl, range.endContainer, range.endOffset);
+    if (end <= start) return;
+    const raw = lineEl.textContent.slice(start, end);
+    start += raw.length - raw.trimStart().length;
+    end -= raw.length - raw.trimEnd().length;
+    if (end <= start) return;
+    segments.push({ line: Number(lineEl.dataset.line), start, end });
+  });
+  sel.removeAllRanges();
+  if (!segments.length) return [];
+  lastSelectedText = segments.map(s => state.lines[s.line].slice(s.start, s.end)).join('\n');
+  snapshot();
+  const added = segments.map(s => insertMark(s.line, s.start, s.end));
+  renderAll();
+  saveMarks();
+  return added;
+}
+
+function markRange(line, start, end) {
+  if (mode !== 'mark') setMode('mark');
+  if (!Number.isInteger(line) || line < 0 || line >= state.lines.length) return;
+  start = Math.max(0, Math.min(start, state.lines[line].length));
+  end = Math.max(0, Math.min(end, state.lines[line].length));
+  if (end <= start) return;
+  snapshot();
+  insertMark(line, start, end);
+  renderAll();
+  saveMarks();
+}
+
+function removeMark(id) {
+  const numeric = Number(id);
+  const index = state.marks.findIndex(m => m.id === numeric);
+  if (index === -1) return;
+  snapshot();
+  state.marks.splice(index, 1);
+  renderAll();
+  saveMarks();
+}
+
+function undo() {
+  if (!state.undoStack.length) return;
+  state.marks = state.undoStack.pop();
+  renderAll();
+  saveMarks();
+}
+
+function clearAll() {
+  if (!state.marks.length) return;
+  snapshot();
+  state.marks = [];
+  renderAll();
+  saveMarks();
+}
+
+function saveMarks() {
+  state.localSavedAt = new Date().toISOString();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      lines: state.lines,
+      marks: state.marks,
+      corrections: state.corrections,
+      colorNext: state.colorNext,
+      nextId: state.nextId,
+      draft: state.draft,
+      poemId: POEM_ID,
+      savedAt: state.savedAt,
+      localSavedAt: state.localSavedAt
+    }));
+  } catch (e) {}
+  scheduleServerSave();
+}
+
+function loadMarks() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.lines) || data.lines.length !== ORIGINAL.length) return;
+    if (data.poemId && data.poemId !== POEM_ID) return;
+    const lines = data.lines.map(x => typeof x === 'string' ? x : '');
+    if (lines.some((x, i) => x.length === 0 && ORIGINAL[i].length > 0)) return;
+    const marks = (Array.isArray(data.marks) ? data.marks : []).filter(m =>
+      m && Number.isInteger(m.line) && m.line >= 0 && m.line < lines.length &&
+      Number.isInteger(m.start) && Number.isInteger(m.end) &&
+      m.start >= 0 && m.end <= lines[m.line].length && m.start < m.end &&
+      Number.isInteger(m.color) && Number.isInteger(m.id)
+    ).map(m => {
+      const mark = { id: m.id, line: m.line, start: m.start, end: m.end, color: m.color };
+      if (typeof m.note === 'string' && m.note.trim()) mark.note = m.note.trim();
+      return mark;
+    });
+    state.lines = lines;
+    state.marks = marks;
+    state.corrections = Array.isArray(data.corrections) ? data.corrections : [];
+    state.colorNext = Number.isInteger(data.colorNext) ? data.colorNext : marks.length;
+    state.nextId = Number.isInteger(data.nextId) && data.nextId > 0 ? Math.max(data.nextId, ...marks.map(m => m.id + 1)) : Math.max(1, ...marks.map(m => m.id + 1));
+    state.draft = typeof data.draft === 'string' ? data.draft : '';
+    state.savedAt = typeof data.savedAt === 'string' ? data.savedAt : '';
+    state.localSavedAt = typeof data.localSavedAt === 'string' ? data.localSavedAt : '';
+  } catch (e) {}
+}
+
+function buildOutput() {
+  return state.lines.map((line, i) => {
+    const marks = state.marks.filter(m => m.line === i).sort((a, b) => a.start - b.start);
+    let out = '';
+    let pos = 0;
+    for (const m of marks) {
+      out += line.slice(pos, m.start) + '[[' + line.slice(m.start, m.end) + ']]' + (m.note ? ' (not: ' + m.note + ')' : '');
+      pos = m.end;
+    }
+    return out + line.slice(pos);
+  }).join('\r\n');
+}
+
+function download(name, text, type) {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function timeOf(iso) {
+  try { return new Date(iso).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+  catch (e) { return iso || ''; }
+}
+
+function setSaveStatus(text, kind) {
+  saveStatusEl.className = 'save-status' + (kind ? ' ' + kind : '');
+  saveStatusEl.innerHTML = '<span class="dot"></span> ' + text;
+}
+
+function updateSaveStatus() {
+  if (!ready) { setSaveStatus('Otomatik yedek hazırlanıyor…'); return; }
+  if (serverOk === false) {
+    setSaveStatus('Sunucuya ulaşılamadı — yalnızca tarayıcıda saklanıyor', 'warn');
+    return;
+  }
+  if (lastServerSave) { setSaveStatus('Sunucuya kaydedildi · ' + timeOf(lastServerSave), 'ok'); return; }
+  setSaveStatus('Sunucu bağlı — henüz yedek yok', 'ok');
+}
+
+function sessionState() {
+  return {
+    poemId: POEM_ID,
+    lines: state.lines,
+    marks: state.marks,
+    corrections: state.corrections,
+    colorNext: state.colorNext,
+    nextId: state.nextId,
+    draft: state.draft
+  };
+}
+
+function validMarksFor(lines, marks) {
+  return (Array.isArray(marks) ? marks : []).filter(m =>
+    m && Number.isInteger(m.line) && m.line >= 0 && m.line < lines.length &&
+    Number.isInteger(m.start) && Number.isInteger(m.end) &&
+    m.start >= 0 && m.end <= lines[m.line].length && m.start < m.end &&
+    Number.isInteger(m.color) && Number.isInteger(m.id)
+  ).map(m => {
+    const mark = { id: m.id, line: m.line, start: m.start, end: m.end, color: m.color };
+    if (typeof m.note === 'string' && m.note.trim()) mark.note = m.note.trim();
+    return mark;
+  });
+}
+
+function applySession(s) {
+  if (!s || !Array.isArray(s.lines) || s.lines.length !== ORIGINAL.length) {
+    throw new Error('satır sayısı bu metinle uyuşmuyor');
+  }
+  if (s.poemId && s.poemId !== POEM_ID) {
+    throw new Error('bu yedek başka bir metne ait');
+  }
+  const lines = s.lines.map(x => String(x));
+  state.lines = lines;
+  state.marks = validMarksFor(lines, s.marks);
+  state.corrections = Array.isArray(s.corrections) ? s.corrections : [];
+  state.colorNext = Number.isInteger(s.colorNext) ? s.colorNext : state.marks.length;
+  state.nextId = Number.isInteger(s.nextId) && s.nextId > 0
+    ? Math.max(s.nextId, ...state.marks.map(m => m.id + 1))
+    : Math.max(1, ...state.marks.map(m => m.id + 1));
+  state.draft = typeof s.draft === 'string' ? s.draft : '';
+  renderAll();
+  if (state.draft && state.draft !== state.lines.join('\n')) {
+    setMode('edit');
+    editText.value = state.draft;
+    updateEditPreview();
+  } else {
+    setMode(state.marks.length || state.corrections.length ? 'mark' : 'edit');
+  }
+}
+
+async function fetchServerSession() {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 2500);
+  try {
+    const health = await fetch(API_BASE + '/api/health', { signal: ctrl.signal, cache: 'no-store' });
+    if (!health.ok) return { reachable: false, error: 'autosave API yok' };
+    const res = await fetch(API_BASE + '/api/session?lesson=' + encodeURIComponent(LESSON), {
+      signal: ctrl.signal,
+      cache: 'no-store'
+    });
+    if (!res.ok) return { reachable: true, data: null, error: 'HTTP ' + res.status };
+    const data = await res.json();
+    return { reachable: true, data: data && data.session === null ? null : data };
+  } catch (e) {
+    return { reachable: false, error: String(e) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function scheduleServerSave() {
+  if (!ready || serverOk === false) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => pushSession('autosave'), 800);
+}
+
+async function pushSession(reason, force) {
+  if (!ready) return false;
+  if (serverOk === false && !force) return false;
+  if (saving) { pendingSave = true; return false; }
+  saving = true;
+  try {
+    const res = await fetch(API_BASE + '/api/session?lesson=' + encodeURIComponent(LESSON), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify({ lesson: LESSON, reason: reason || 'autosave', state: sessionState() })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    serverOk = true;
+    lastServerSave = data.saved_at || new Date().toISOString();
+    state.savedAt = lastServerSave;
+    updateSaveStatus();
+    return true;
+  } catch (e) {
+    serverOk = false;
+    lastSaveError = String(e);
+    updateSaveStatus();
+    return false;
+  } finally {
+    saving = false;
+    if (pendingSave) {
+      pendingSave = false;
+      setTimeout(() => pushSession('autosave'), 250);
+    }
+  }
+}
+
+async function manualSave(fallback) {
+  if (saving) await new Promise(resolve => setTimeout(resolve, 350));
+  let ok = await pushSession('manual', true);
+  if (!ok && saving) {
+    await new Promise(resolve => setTimeout(resolve, 450));
+    ok = await pushSession('manual', true);
+  }
+  if (ok) {
+    toast('Ara kayıt sunucuya yazıldı: ' + timeOf(lastServerSave));
+  } else {
+    saveMarks();
+    if (fallback !== false) {
+      downloadBackup();
+      toast('Sunucuya ulaşılamadı; yedek dosyası indirildi. Bu dosyayı saklayın.');
+    } else {
+      toast('Sunucuya ulaşılamadı; çalışma tarayıcıya kaydedildi.');
+    }
+  }
+  return ok;
+}
+
+function backupName() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  return `oturum-yedegi-${LESSON || 'ders'}-${stamp}.json`;
+}
+
+function downloadBackup() {
+  const payload = {
+    version: 1,
+    lesson: LESSON,
+    saved_at: new Date().toISOString(),
+    state: sessionState()
+  };
+  download(backupName(), JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+}
+
+async function importBackup(file) {
+  try {
+    const data = JSON.parse(await file.text());
+    const s = data.state || data;
+    applySession(s);
+    state.savedAt = typeof data.saved_at === 'string' ? data.saved_at : '';
+    state.localSavedAt = new Date().toISOString();
+    saveMarks();
+    await pushSession('import', true);
+    toast('Yedek yüklendi ve kaydedildi.');
+  } catch (e) {
+    toast('Yedek yüklenemedi: ' + (e && e.message ? e.message : e));
+  } finally {
+    restoreFile.value = '';
+  }
+}
+
+async function initAutosave() {
+  const localHas = state.marks.length > 0 || state.corrections.length > 0 ||
+    (state.draft && state.draft !== state.lines.join('\n'));
+  const res = await fetchServerSession();
+  if (!res.reachable) {
+    serverOk = false;
+    ready = true;
+    updateSaveStatus();
+    return;
+  }
+  serverOk = true;
+  if (res.data && res.data.state) {
+    const serverTime = Date.parse(res.data.saved_at || '');
+    const localTime = Date.parse(state.localSavedAt || '');
+    const serverIsNewer = !localHas || !Number.isFinite(serverTime) || !Number.isFinite(localTime) || serverTime > localTime;
+    if (serverIsNewer) {
+      try {
+        applySession(res.data.state);
+        state.savedAt = res.data.saved_at || '';
+        lastServerSave = state.savedAt;
+        toast('Sunucudaki otomatik yedek geri yüklendi (' + timeOf(lastServerSave) + ').');
+      } catch (e) {
+        serverOk = false;
+        toast('Sunucudaki yedek bu metne ait değil; otomatik kayıt kapalı. Yedek indirip kontrol edin.');
+      }
+    }
+  }
+  ready = true;
+  updateSaveStatus();
+  if (localHas && serverOk !== false && (!res.data || (Date.parse(state.localSavedAt || '') > Date.parse(res.data.saved_at || '')))) {
+    setTimeout(() => pushSession('recover-local'), 300);
+  }
+  setInterval(() => {
+    if (ready && serverOk === false && !saving && (state.marks.length || state.corrections.length || state.draft)) {
+      pushSession('retry', true);
+    }
+  }, 30000);
+}
+
+function hasUnappliedEdits() {
+  if (mode !== 'edit') return false;
+  const next = editText.value.replace(/\r\n/g, '\n').split('\n');
+  return next.length !== state.lines.length || next.some((x, i) => x !== state.lines[i]);
+}
+
+function saveFile() {
+  if (hasUnappliedEdits()) {
+    toast('Önce "Metni uygula ve işaretlemeye geç" ile düzeltmeleri uygulayın.');
+    return;
+  }
+  pushSession('export', true);
+  download('marked.txt', buildOutput(), 'text/plain;charset=utf-8');
+}
+
+function saveCorrections() {
+  if (hasUnappliedEdits()) {
+    toast('Önce "Metni uygula ve işaretlemeye geç" ile düzeltmeleri uygulayın.');
+    return;
+  }
+  pushSession('export', true);
+  const data = {
+    source: 'text-vocalized.txt',
+    reviewed: true,
+    reviewed_at: new Date().toISOString(),
+    line_count: state.lines.length,
+    count: state.corrections.length,
+    corrections: state.corrections,
+    text: state.lines
+  };
+  download('duzeltmeler.json', JSON.stringify(data, null, 2), 'application/json;charset=utf-8');
+  toast(state.corrections.length
+    ? `duzeltmeler.json indirildi: ${state.corrections.length} düzeltme.`
+    : 'duzeltmeler.json indirildi: düzeltme yok (metin olduğu gibi onaylandı).');
+}
+
+async function copyOutput() {
+  const ok = await copyToClipboard(buildOutput());
+  toast(ok ? 'İşaretli metin kopyalandı.' : 'Kopyalama engellendi; Chrome/Edge deneyin.');
+}
+
+async function copyToClipboard(text) {
+  if (!text) { toast('Kopyalanacak metin yok.'); return false; }
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function copyEditorText() {
+  if (mode !== 'edit') setMode('edit');
+  const start = Number.isInteger(editText.selectionStart) ? editText.selectionStart : 0;
+  const end = Number.isInteger(editText.selectionEnd) ? editText.selectionEnd : 0;
+  const selected = editText.value.slice(start, end);
+  const text = selected || editText.value;
+  const ok = await copyToClipboard(text);
+  toast(ok
+    ? (selected ? 'Seçim kopyalandı.' : 'Metnin tamamı kopyalandı.')
+    : 'Kopyalama engellendi; Chrome/Edge deneyin.');
+}
+
+async function copyAllText() {
+  const ok = await copyToClipboard(state.lines.join('\n'));
+  toast(ok ? 'Metnin tamamı kopyalandı.' : 'Kopyalama engellendi; Chrome/Edge deneyin.');
+}
+
+async function copySelectionOrLine() {
+  if (mode === 'edit') {
+    await copyEditorText();
+    return;
+  }
+  const sel = window.getSelection();
+  const selected = sel && sel.rangeCount && !sel.isCollapsed ? sel.toString().trim() : '';
+  const text = selected || lastSelectedText;
+  if (!text) {
+    toast('Önce metinden bir kelime veya cümle seçin. Kopyalamak için Kopyalama modu\'nu açın.');
+    return;
+  }
+  const ok = await copyToClipboard(text);
+  toast(ok
+    ? (selected ? 'Seçim kopyalandı.' : 'Son seçim kopyalandı.')
+    : 'Kopyalama engellendi; Chrome/Edge deneyin.');
+}
+
+function insertIntoEditor(text) {
+  const clean = String(text || '').replace(/\r\n?/g, '\n');
+  if (!clean) return;
+  if (mode !== 'edit') setMode('edit');
+  const start = Number.isInteger(editText.selectionStart) ? editText.selectionStart : editText.value.length;
+  const end = Number.isInteger(editText.selectionEnd) ? editText.selectionEnd : start;
+  editText.value = editText.value.slice(0, start) + clean + editText.value.slice(end);
+  const pos = start + clean.length;
+  editText.setSelectionRange(pos, pos);
+  editText.focus();
+  state.draft = editText.value;
+  updateEditPreview();
+  saveMarks();
+}
+
+async function readClipboardText() {
+  if (!navigator.clipboard || !navigator.clipboard.readText) {
+    throw new Error('pano okuma yok');
+  }
+  return await navigator.clipboard.readText();
+}
+
+async function pasteFromClipboard() {
+  try {
+    const text = await readClipboardText();
+    if (!text) { toast('Pano boş.'); return; }
+    insertIntoEditor(text);
+    toast('Pano yapıştırıldı.');
+  } catch (e) {
+    openPastePopover();
+    toast('Tarayıcı panoyu doğrudan vermedi; açılan alana Ctrl+V ile yapıştırın.');
+  }
+}
+
+function openPastePopover() {
+  if (mode !== 'edit') setMode('edit');
+  pasteArea.value = '';
+  pastePopover.hidden = false;
+  pasteArea.focus();
+}
+
+function closePastePopover() {
+  pastePopover.hidden = true;
+  pasteArea.value = '';
+  editText.focus();
+}
+
+function setMarks(marks) {
+  state.marks = (marks || []).map(m => {
+    const mark = { id: m.id, line: m.line, start: m.start, end: m.end, color: m.color };
+    if (typeof m.note === 'string' && m.note.trim()) mark.note = m.note.trim();
+    return mark;
+  });
+  state.nextId = Math.max(1, ...state.marks.map(m => m.id + 1));
+  state.colorNext = state.marks.length ? Math.max(...state.marks.map(m => m.color + 1)) : 0;
+  state.undoStack = [];
+  renderAll();
+  saveMarks();
+}
+
+function positionNoteEditor(span) {
+  const rect = span.getBoundingClientRect();
+  const width = notePopover.offsetWidth;
+  const height = notePopover.offsetHeight;
+  const left = Math.min(Math.max(12, rect.left), window.innerWidth - width - 12);
+  let top = rect.bottom + 8;
+  if (top + height > window.innerHeight - 12) top = Math.max(12, rect.top - height - 8);
+  notePopover.style.left = left + 'px';
+  notePopover.style.top = top + 'px';
+}
+
+function openNoteEditor(id) {
+  const mark = state.marks.find(m => m.id === id);
+  const span = poemEl.querySelector('.mark[data-mark="' + id + '"]');
+  if (!mark || !span) return;
+  noteTriggerId = id;
+  noteText.value = mark.note || '';
+  notePopover.dataset.mark = String(id);
+  notePopover.hidden = false;
+  positionNoteEditor(span);
+  noteText.focus({ preventScroll: true });
+}
+
+function focusMark(id) {
+  const span = poemEl.querySelector('.mark[data-mark="' + id + '"]');
+  if (span) span.focus({ preventScroll: true });
+}
+
+function closeNoteEditor(refocus) {
+  const triggerId = noteTriggerId;
+  notePopover.hidden = true;
+  noteText.value = '';
+  delete notePopover.dataset.mark;
+  noteTriggerId = null;
+  if (refocus && triggerId !== null) focusMark(triggerId);
+}
+
+function saveNote(id, text) {
+  const mark = state.marks.find(m => m.id === id);
+  if (!mark) { closeNoteEditor(); return; }
+  const note = String(text || '').replace(/\s+/g, ' ').trim();
+  if ((mark.note || '') === note) { closeNoteEditor(); return; }
+  snapshot();
+  if (note) mark.note = note; else delete mark.note;
+  renderAll();
+  saveMarks();
+  closeNoteEditor();
+  focusMark(id);
+}
+
+document.addEventListener('mouseup', () => {
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed && sel.anchorNode && poemEl.contains(sel.anchorNode)) {
+    lastSelectedText = sel.toString().trim();
+  }
+  if (mode !== 'mark' || copyMode) return;
+  if (!notePopover.hidden) return;
+  if (!sel || sel.isCollapsed) return;
+  const added = markFromSelection(sel);
+  if (added.length) {
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 0);
+  }
+});
+
+poemEl.addEventListener('click', (e) => {
+  if (mode !== 'mark' || copyMode) return;
+  const span = e.target.closest('.mark');
+  if (!span || suppressClick) return;
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed) return;
+  e.preventDefault();
+  e.stopPropagation();
+  openNoteEditor(Number(span.dataset.mark));
+});
+
+$('modeEdit').addEventListener('click', () => setMode('edit'));
+$('modeMark').addEventListener('click', () => setMode('mark'));
+$('applyEdit').addEventListener('click', applyCorrections);
+$('resetEdit').addEventListener('click', resetCorrections);
+editText.addEventListener('input', () => {
+  state.draft = editText.value;
+  updateEditPreview();
+  saveMarks();
+});
+editText.addEventListener('paste', (e) => {
+  const data = e.clipboardData || window.clipboardData;
+  const text = data ? data.getData('text/plain') : '';
+  if (!text) return;
+  e.preventDefault();
+  insertIntoEditor(text);
+});
+undoBtn.addEventListener('click', undo);
+clearBtn.addEventListener('click', clearAll);
+saveBtn.addEventListener('click', saveFile);
+corrBtn.addEventListener('click', saveCorrections);
+copyBtn.addEventListener('click', copyOutput);
+copySelBtn.addEventListener('click', copySelectionOrLine);
+copyModeBtn.addEventListener('click', () => {
+  copyMode = !copyMode;
+  updateCopyModeUI();
+  hintEl.innerHTML = hintText();
+  toast(copyMode
+    ? (mode === 'mark'
+      ? 'Kopyalama modu açık: seçim işaretlenmez; Ctrl+C ile kopyalayın.'
+      : 'Kopyalama modu açık: işaretleme sekmesinde seçim işaretlenmez.')
+    : 'Kopyalama modu kapalı: seçim işaretlenir.');
+});
+copyAllBtn.addEventListener('click', copyAllText);
+copyTextBtn.addEventListener('click', copyEditorText);
+pasteTextBtn.addEventListener('click', pasteFromClipboard);
+pasteInsert.addEventListener('click', () => { insertIntoEditor(pasteArea.value); closePastePopover(); });
+pasteRead.addEventListener('click', async () => {
+  try {
+    const text = await readClipboardText();
+    pasteArea.value = text || '';
+    if (!text) toast('Pano boş.');
+    pasteArea.focus();
+  } catch (e) {
+    toast('Pano okunamadı; alana Ctrl+V ile yapıştırın.');
+  }
+});
+pasteCancel.addEventListener('click', closePastePopover);
+pasteArea.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.preventDefault(); closePastePopover(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    insertIntoEditor(pasteArea.value);
+    closePastePopover();
+  }
+});
+manualSaveBtn.addEventListener('click', () => manualSave());
+backupBtn.addEventListener('click', () => { saveMarks(); downloadBackup(); });
+restoreBtn.addEventListener('click', () => restoreFile.click());
+restoreFile.addEventListener('change', () => {
+  if (restoreFile.files && restoreFile.files[0]) importBackup(restoreFile.files[0]);
+});
+
+$('notePaste').addEventListener('click', async () => {
+  try {
+    const text = await readClipboardText();
+    if (!text) { toast('Pano boş.'); return; }
+    const start = Number.isInteger(noteText.selectionStart) ? noteText.selectionStart : noteText.value.length;
+    const end = Number.isInteger(noteText.selectionEnd) ? noteText.selectionEnd : start;
+    noteText.value = noteText.value.slice(0, start) + text + noteText.value.slice(end);
+    const pos = start + text.length;
+    noteText.focus();
+    noteText.setSelectionRange(pos, pos);
+    toast('Pano nota eklendi.');
+  } catch (e) {
+    toast('Pano okunamadı; not alanına Ctrl+V ile yapıştırın.');
+  }
+});
+$('noteSave').addEventListener('click', () => {
+  if (notePopover.dataset.mark) saveNote(Number(notePopover.dataset.mark), noteText.value);
+});
+$('noteRemove').addEventListener('click', () => {
+  if (notePopover.dataset.mark) removeMark(Number(notePopover.dataset.mark));
+  closeNoteEditor();
+});
+$('noteCancel').addEventListener('click', () => closeNoteEditor(true));
+
+document.addEventListener('mousedown', (e) => {
+  if (!pastePopover.hidden && !pastePopover.contains(e.target) &&
+      !(e.target.closest && e.target.closest('#pasteTextBtn'))) {
+    closePastePopover();
+  }
+  if (notePopover.hidden) return;
+  if (notePopover.contains(e.target)) return;
+  if (e.target.closest && e.target.closest('#poem, #copySelBtn, #copyModeBtn, #copyAllBtn')) return;
+  closeNoteEditor();
+});
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    manualSave();
+    return;
+  }
+  // In marking mode a plain selection becomes a mark and is cleared; Ctrl+C
+  // then copies the last selected text instead of doing nothing.
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && mode === 'mark') {
+    const sel = window.getSelection();
+    const selected = sel && sel.rangeCount && !sel.isCollapsed ? sel.toString().trim() : '';
+    const ae = document.activeElement;
+    const inField = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.isContentEditable)
+      && ae.getClientRects().length > 0;
+    if (!selected && !inField && lastSelectedText) {
+      e.preventDefault();
+      copyToClipboard(lastSelectedText).then(ok => {
+        toast(ok ? 'Son seçim kopyalandı.' : 'Kopyalama engellendi; Chrome/Edge deneyin.');
+      });
+      return;
+    }
+  }
+  // Never swallow the browser's native clipboard/undo shortcuts.
+  if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'v', 'a', 'z', 'y'].includes(e.key.toLowerCase())) return;
+  if (e.key === 'Escape' && !pastePopover.hidden) { closePastePopover(); return; }
+  if (e.key === 'Escape' && !notePopover.hidden) closeNoteEditor(true);
+  if (e.key === 'Escape' && mode === 'edit') setMode('mark');
+});
+
+poemEl.addEventListener('keydown', (e) => {
+  if (mode !== 'mark' || copyMode) return;
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const span = e.target.closest('.mark');
+  if (!span) return;
+  e.preventDefault();
+  openNoteEditor(Number(span.dataset.mark));
+});
+
+window.addEventListener('scroll', () => {
+  if (notePopover.hidden) return;
+  const id = Number(notePopover.dataset.mark);
+  const span = poemEl.querySelector('.mark[data-mark="' + id + '"]');
+  if (!span) { closeNoteEditor(); return; }
+  positionNoteEditor(span);
+}, { passive: true });
+window.addEventListener('resize', () => {
+  if (notePopover.hidden) return;
+  const id = Number(notePopover.dataset.mark);
+  const span = poemEl.querySelector('.mark[data-mark="' + id + '"]');
+  if (span) positionNoteEditor(span);
+});
+
+window.addEventListener('beforeunload', (e) => {
+  const hasWork = state.marks.length || state.corrections.length || (state.draft && state.draft !== state.lines.join('\n'));
+  if (ready && serverOk === false && hasWork) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+window.addEventListener('pagehide', () => {
+  if (!ready || serverOk === false || !navigator.sendBeacon) return;
+  try {
+    const blob = new Blob([JSON.stringify({ lesson: LESSON, reason: 'pagehide', state: sessionState() })], { type: 'application/json' });
+    navigator.sendBeacon(API_BASE + '/api/session?lesson=' + encodeURIComponent(LESSON), blob);
+  } catch (e) {}
+});
+
+loadMarks();
+updateCopyModeUI();
+setMode('edit');
+initAutosave();
+
+window.__poemTool = {
+  getMarks: () => JSON.parse(JSON.stringify(state.marks)),
+  setMarks,
+  markRange,
+  buildOutput,
+  getCorrections: () => JSON.parse(JSON.stringify(state.corrections)),
+  getText: () => state.lines.slice(),
+  setMode,
+  applyCorrections: (text) => { editText.value = text; applyCorrections(); },
+  getSession: () => JSON.parse(JSON.stringify(sessionState())),
+  setSession: (s) => { applySession(s); saveMarks(); return pushSession('api-set', true); },
+  manualSave: () => manualSave(),
+  getSaveStatus: () => ({ ready, serverOk, lastServerSave, lastSaveError, lesson: LESSON, apiBase: API_BASE })
+};
+</script>
+</body>
+</html>

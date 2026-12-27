@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Örnek Kart — Kalıp İfade: مِنَ الْأَفْضَلِ أَنْ / أَلَّا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2f8; --paper:#fff; --ink:#111827; --muted:#475569;
+    --line:#d7e0eb; --indigo:#1e40af; --indigo-soft:#e0e4f4; --indigo-line:#b2bee4;
+    --green:#15803d; --green-soft:#dcfce7; --green-line:#bbf7d0;
+    --red:#b91c1c; --red-soft:#fee2e2; --red-line:#fecaca;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.7;
+  }
+  .page{max-width:1180px;margin:0 auto;padding:26px 18px 64px}
+  .top{
+    background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 55%,#fff 100%);
+    border:1px solid #bfdbfe;border-bottom:5px solid var(--indigo);
+    border-radius:18px;padding:24px 26px;margin-bottom:22px;
+  }
+  .kicker{
+    margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.16em;
+    text-transform:uppercase;color:#1d4ed8;
+  }
+  .top h1{margin:0 0 6px;font-size:clamp(24px,3.4vw,34px);line-height:1.25;letter-spacing:-.02em}
+  .top p{margin:0;color:#334155;max-width:860px}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
+  @media(max-width:980px){.layout{grid-template-columns:1fr}}
+
+  /* ---------- Kart ---------- */
+  .card{
+    background:linear-gradient(180deg,#e8ecf7 0%,#fafbfd 100%);
+    border:1px solid #bcc6e7;border-top:5px solid var(--indigo);
+    border-radius:18px;box-shadow:0 14px 34px rgba(15,23,42,.09);
+    overflow:hidden;padding-bottom:24px;
+  }
+  .card-head{padding:22px 24px 0}
+  .block{padding:0 24px;margin-top:20px}
+  .label{
+    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;
+    color:var(--indigo);background:var(--indigo-soft);border:1px solid var(--indigo-line);
+    padding:3px 10px;border-radius:999px;margin-bottom:9px;line-height:1.5;
+  }
+  .title-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .title-head .label{margin:0}
+  .word{font-family:"Amiri",serif;font-size:clamp(26px,4vw,36px);font-weight:700;color:var(--indigo);line-height:1.5;direction:rtl;text-align:right}
+  .badge{
+    display:inline-block;background:var(--indigo);color:#fff;font-size:11.5px;font-weight:700;
+    padding:4px 12px;border-radius:999px;letter-spacing:.03em;white-space:nowrap;
+  }
+  .ar{direction:rtl;text-align:right;font-family:"Amiri",serif;line-height:2}
+  .sentence{background:#fff;border:1px solid #c9d3ea;border-radius:12px;padding:14px 16px;margin:0}
+  .sentence .ar{font-size:1.35rem;margin:0}
+  .sentence-tr{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+  mark{background:#fff3b0;padding:1px 4px;border-radius:4px;color:inherit}
+
+  /* Yapı / formül */
+  .formula{
+    background:#fff;border:1px solid #c9d3ea;border-radius:12px;
+    padding:13px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+    gap:8px;direction:rtl;margin-top:9px;
+  }
+  .formula:first-of-type{margin-top:0}
+  .part{
+    font-family:"Amiri",serif;font-size:1.25rem;font-weight:700;line-height:1.8;
+    padding:2px 12px;border-radius:9px;border:1px solid;
+  }
+  .part.blue{background:var(--indigo-soft);color:var(--indigo);border-color:var(--indigo-line)}
+  .part.orange{background:#ffedd5;color:#c2410c;border-color:#fed7aa}
+  .part.green{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
+  .part.red{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
+  .sym{color:#64748b;font-weight:800;font-family:"Inter",sans-serif;direction:ltr}
+  .form-tag{
+    display:inline-block;font-size:10px;font-weight:800;letter-spacing:.07em;
+    padding:2px 8px;border-radius:999px;direction:ltr;
+  }
+  .form-tag.plus{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+  .form-tag.minus{background:var(--red-soft);color:var(--red);border:1px solid var(--red-line)}
+  .note{margin:9px 0 0;font-size:13.5px;color:var(--muted)}
+  .note b{color:#1e293b}
+
+  /* Başlık form rozetleri */
+  .form-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px}
+  .form-chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid}
+  .form-chip .ar{font-size:1.3rem;font-weight:700;line-height:1.5;font-family:"Amiri",serif}
+  .form-chip.plus{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
+  .form-chip.minus{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
+
+  /* Olumlu / olumsuz iki sütun */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  @media(max-width:720px){.compare{grid-template-columns:1fr}.compare-col.plus{order:-1}}
+  .compare-col{background:#fff;border:1px solid #dbe3f2;border-radius:14px;padding:13px 14px;border-top:4px solid #cbd5e1}
+  .compare-col.plus{border-top-color:var(--green)}
+  .compare-col.minus{border-top-color:var(--red)}
+  .compare-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .compare-head .ar{font-size:1.5rem;font-weight:700;line-height:1.5;font-family:"Amiri",serif}
+  .compare-col.plus .compare-head .ar{color:var(--green)}
+  .compare-col.minus .compare-head .ar{color:var(--red)}
+  .formula-stack{display:flex;flex-direction:column;align-items:center;gap:3px;direction:rtl;background:#f8fafc;border:1px dashed #c9d3ea;border-radius:12px;padding:9px 8px}
+  .formula-stack .part{font-size:1.12rem;padding:1px 10px}
+  .formula-stack .sym{font-size:12px;line-height:1}
+  .compare-ex{background:#f8fafc;border-radius:10px;padding:8px 10px;margin-top:9px;font-family:"Amiri",serif;font-size:1.1rem;line-height:1.9;direction:rtl;text-align:right}
+  .compare-ex-tr{margin:4px 0 0;font-size:13px;color:var(--muted);text-align:left}
+
+  /* Edat tablosu */
+  .edat-table{width:100%;border-collapse:collapse;margin-top:4px;font-size:14px;background:#fff;border-radius:12px;overflow:hidden;direction:rtl}
+  .edat-table th,.edat-table td{border:1px solid #dbe3f2;padding:8px 10px;text-align:right;vertical-align:middle}
+  .edat-table th{background:#eef2ff;color:#1e293b;font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:800}
+  .edat-table td.arcell{font-family:"Amiri",serif;font-size:1.1rem;line-height:1.9}
+  .edat-table .chip{margin:0}
+
+  /* Eş anlam satırı */
+  .syn-ant-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #c9d3ea;border-radius:12px;padding:10px 12px;margin-top:11px}
+  .syn-label{font-weight:700;color:#1e293b;white-space:nowrap;font-size:14px}
+  .syn-value{text-align:right;font-size:1.08rem;line-height:1.9}
+
+  .meaning-ar{
+    margin:0;background:#fff;border:1px solid #c9d3ea;border-right:4px solid var(--indigo);
+    border-radius:12px;padding:13px 16px;font-size:1.28rem;
+  }
+  .meaning-tr{margin:9px 0 0;font-size:15.5px}
+  .syn-ant{
+    display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:11px;background:#fff;
+    border:1px solid #c9d3ea;border-radius:12px;padding:10px 12px;font-size:14px;
+  }
+  .syn-ant span{flex:1 1 220px;text-align:right}
+  .syn-ant b{color:#1e293b}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:7px}
+  .chip{
+    font-family:"Amiri",serif;font-size:1.15rem;background:#fff;border:1px solid var(--indigo-line);
+    color:var(--indigo);border-radius:9px;padding:2px 10px;line-height:1.9;
+  }
+  .edat-list{margin-top:2px}
+  .edat-row{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+  .edat-row .chip{flex:0 0 auto;margin-top:1px}
+  .edat-row p{margin:0;font-size:15px}
+  .align-right{text-align:right}
+  .align-right .edat-row{flex-direction:row-reverse;text-align:right}
+  .plain{margin:0;font-size:15px}
+
+  .ex{background:#fff;border:1px solid #dbe3f2;border-radius:12px;padding:11px 14px;margin-top:9px}
+  .ex:first-of-type{margin-top:0}
+  .ex-top{display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap}
+  .lvl{
+    font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#fff;background:#64748b;
+    padding:2px 8px;border-radius:999px;
+  }
+  .lvl.a2{background:#059669}.lvl.b1{background:#2563eb}.lvl.b2{background:#7c3aed}
+  .ex .ar{font-size:1.2rem;margin:0;line-height:1.95}
+  .ex-tr{margin:3px 0 0;color:var(--muted);font-size:14px}
+
+  .info{
+    background:#fff;border:1px solid #c9d3ea;border-right:4px solid var(--indigo);
+    border-radius:12px;padding:13px 15px;font-size:14.8px;
+  }
+  .info p{margin:0}
+
+  .q{background:#fff;border:1px solid #c9d3ea;border-radius:12px;padding:11px 14px;margin-top:9px}
+  .q:first-of-type{margin-top:0}
+  .q-lvl{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--indigo);background:var(--indigo-soft);border:1px solid var(--indigo-line);padding:2px 8px;border-radius:999px}
+  .q .ar{font-size:1.22rem;margin:6px 0 0;line-height:1.95}
+  .q-tr{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+
+  /* ---------- Sağ not paneli ---------- */
+  .side{display:flex;flex-direction:column;gap:16px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 19px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  .panel h2{margin:0 0 10px;font-size:15.5px;letter-spacing:-.01em}
+  .panel p{margin:0 0 8px;font-size:13.8px;color:var(--muted)}
+  .panel p:last-child{margin-bottom:0}
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .steps li{display:flex;gap:9px;font-size:13.6px;color:#334155;line-height:1.6}
+  .num{
+    flex:0 0 22px;height:22px;border-radius:50%;background:var(--indigo-soft);color:var(--indigo);
+    border:1px solid var(--indigo-line);display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:800;margin-top:1px;
+  }
+  .shift{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+  .shift th,.shift td{padding:7px 8px;border-bottom:1px solid #e6ecf5;text-align:left;vertical-align:top}
+  .shift th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;font-weight:800}
+  .shift td:first-child{font-weight:700;color:#1e293b;white-space:nowrap}
+  .shift tr:last-child td{border-bottom:0}
+  .tagline{font-size:12.5px;color:#64748b;margin-top:4px}
+  .warn{background:#fff7ed;border-color:#fed7aa}
+  .warn h2{color:#9a3412}
+  .warn p{color:#7c2d12}
+  @media print{
+    body{background:#fff}
+    .side,.top{display:none}
+    .layout{display:block}
+    .card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="kicker">Örnek Kart · Kalıp İfade</p>
+    <h1>Kalıp ifade nasıl işlenir?</h1>
+    <p><b>Sefiller 1. bölüm, 14. kart</b>taki <b>مِنَ الْأَفْضَلِ أَنْ / أَلَّا</b> kalıbı örnek alındı. Anlam yalnızca bir kez veriliyor; olumlu ve olumsuz kullanım birlikte gösteriliyor.</p>
+  </header>
+
+  <div class="layout">
+
+    <main>
+      <article class="card">
+
+        <div class="card-head">
+          <div class="block" style="padding:0;margin-top:0">
+            <span class="label">1. Cümle</span>
+            <p class="sentence ar">لَكِنَّ الْبَلْدَةَ بَعِيدَةٌ جِدًّا، لِذَا <mark>مِنَ الْأَفْضَلِ أَلَّا تَأْخُذِي</mark> طِفْلَتَكِ مَعَكِ.</p>
+            <p class="sentence-tr">Ama kasaba çok uzak; bu yüzden çocuğunu yanına almaman daha iyi olur.</p>
+          </div>
+
+          <div class="block" style="padding:0">
+            <div class="title-head">
+              <span class="badge">Kalıp İfade · Tavsiye</span>
+              <span class="label">2. Kart Başlığı</span>
+            </div>
+            <div class="word">مِنَ الْأَفْضَلِ</div>
+            <div class="form-badges">
+              <span class="form-chip minus">Olumsuz <span class="ar">أَلَّا</span></span>
+              <span class="form-chip plus">Olumlu <span class="ar">أَنْ</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <span class="label">3. Yapı</span>
+
+          <div class="compare">
+            <section class="compare-col minus">
+              <div class="compare-head">
+                <span class="form-tag minus">OLUMSUZ</span>
+                <span class="ar">أَلَّا</span>
+              </div>
+              <div class="formula-stack">
+                <span class="part blue">مِنَ الْأَفْضَلِ</span>
+                <span class="sym">+</span>
+                <span class="part red">أَلَّا</span>
+                <span class="sym">+</span>
+                <span class="part green">فِعْلٌ مُضَارِعٌ مَنْصُوبٌ</span>
+              </div>
+              <div class="compare-ex">مِنَ الْأَفْضَلِ أَلَّا تَتَأَخَّرَ.</div>
+              <p class="compare-ex-tr">Gecikmemen daha iyi olur.</p>
+            </section>
+
+            <section class="compare-col plus">
+              <div class="compare-head">
+                <span class="form-tag plus">OLUMLU</span>
+                <span class="ar">أَنْ</span>
+              </div>
+              <div class="formula-stack">
+                <span class="part blue">مِنَ الْأَفْضَلِ</span>
+                <span class="sym">+</span>
+                <span class="part orange">أَنْ</span>
+                <span class="sym">+</span>
+                <span class="part green">فِعْلٌ مُضَارِعٌ مَنْصُوبٌ</span>
+              </div>
+              <div class="compare-ex">مِنَ الْأَفْضَلِ أَنْ تَسْتَرِيحَ.</div>
+              <p class="compare-ex-tr">Dinlenmen daha iyi olur.</p>
+            </section>
+          </div>
+        </div>
+
+        <div class="block">
+          <span class="label">4 &amp; 5. Anlam ve Eş/Zıt Anlamlılar</span>
+          <p class="meaning-ar ar">تَرْكِيبٌ يُفِيدُ النَّصِيحَةَ وَالتَّرْجِيحَ: مِنَ الْأَفْضَلِ أَنْ تَفْعَلَ شَيْئًا، أَوْ أَلَّا تَفْعَلَهُ.</p>
+          <p class="meaning-tr">Bir şeyi yapmanın ya da yapmamanın daha iyi olacağını söyleme kalıbı: “...-men daha iyi olur” / “...-memen daha iyi olur”.</p>
+          <div class="syn-ant-row">
+            <span class="syn-label">Eş Anlam</span>
+            <span class="syn-value ar">مِنَ الْأَحْسَنِ أَنْ / مِنَ الْأَجْدَرِ أَنْ</span>
+          </div>
+          <p class="note">Bu kalıbın yerleşik bir zıt kalıbı yoktur; zıt anlam uydurulmadı.</p>
+        </div>
+
+        <div class="block align-right">
+          <span class="label">6. Harf-i Cer ve Edatlar</span>
+          <table class="edat-table">
+            <thead>
+              <tr><th>Edat</th><th>Görevi</th><th>Örnek</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="chip">مِنْ</span></td>
+                <td>Harf-i cer; + mecrur isim</td>
+                <td class="arcell">مِنَ الْأَفْضَلِ</td>
+              </tr>
+              <tr>
+                <td><span class="chip">أَنْ</span></td>
+                <td>Masdar ve nasb edatı; + muzari</td>
+                <td class="arcell">أَنْ تَأْخُذِي</td>
+              </tr>
+              <tr>
+                <td><span class="chip">أَلَّا</span></td>
+                <td><span class="ar" style="display:inline;font-size:1.05rem">أَنْ + لَا</span>; olumsuz fiil yuvası</td>
+                <td class="arcell">أَلَّا تَأْخُذِي</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="block">
+          <span class="label">7. Kullanım Notu</span>
+          <p class="plain">Metinde olumsuz şekli geçiyor: <b><span class="ar" style="display:inline;font-size:1.1rem">مِنَ الْأَفْضَلِ أَلَّا تَأْخُذِي</span></b>. Olumlu karşılığı <b><span class="ar" style="display:inline;font-size:1.1rem">مِنَ الْأَفْضَلِ أَنْ تَأْخُذِي</span></b> olur.</p>
+          <p class="plain" style="margin-top:7px">Dişil hitapta fiil <b>ـِي</b> ile biter; muzari mansub olduğu için sonundaki <b>ن</b> düşer: <span class="ar" style="display:inline;font-size:1.1rem">تَأْخُذِينَ → تَأْخُذِي</span>. Kalıp emir değil, tavsiyedir: “yapmalısın” değil, “yapman daha iyi olur”.</p>
+        </div>
+
+        <div class="block">
+          <span class="label">8. Metindeki Anlamıyla Örnekler</span>
+
+          <div class="compare">
+            <section class="compare-col minus">
+              <div class="compare-head">
+                <span class="form-tag minus">OLUMSUZ</span>
+                <span class="ar">أَلَّا</span>
+              </div>
+              <div class="ex">
+                <div class="ex-top"><span class="lvl a2">A2</span></div>
+                <p class="ar">مِنَ الْأَفْضَلِ أَلَّا تَخْرُجَ بِدُونِ مِظَلَّةٍ.</p>
+                <p class="ex-tr">Şemsiyesiz çıkmaman daha iyi olur.</p>
+              </div>
+              <div class="ex">
+                <div class="ex-top"><span class="lvl b1">B1</span></div>
+                <p class="ar">مِنَ الْأَفْضَلِ أَلَّا تَتَّخِذَ قَرَارًا سَرِيعًا حَتَّى تَهْدَأَ.</p>
+                <p class="ex-tr">Sakinleşene kadar acele karar vermemen daha iyi olur.</p>
+              </div>
+            </section>
+
+            <section class="compare-col plus">
+              <div class="compare-head">
+                <span class="form-tag plus">OLUMLU</span>
+                <span class="ar">أَنْ</span>
+              </div>
+              <div class="ex">
+                <div class="ex-top"><span class="lvl a2">A2</span></div>
+                <p class="ar">مِنَ الْأَفْضَلِ أَنْ تَلْبَسَ مِعْطَفًا ثَقِيلًا.</p>
+                <p class="ex-tr">Kalın bir palto giymen daha iyi olur.</p>
+              </div>
+              <div class="ex">
+                <div class="ex-top"><span class="lvl b1">B1</span></div>
+                <p class="ar">مِنَ الْأَفْضَلِ أَنْ تُرَاجِعَ الْكَلِمَاتِ قَبْلَ الْحِصَّةِ.</p>
+                <p class="ex-tr">Ders öncesi kelimeleri gözden geçirmen daha iyi olur.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="block">
+          <span class="label">Ek Bilgi</span>
+          <div class="info">
+            <p class="ar" style="font-size:1.15rem;margin:0 0 5px">مِنَ الْأَفْضَلِ</p>
+            <p style="margin:0">Harfiyen “en iyisinden” demektir; cümlede “en iyisi …” / “… daha iyi olur” anlamı verir. <b><span class="ar" style="display:inline;font-size:1.1rem">أَفْضَل</span></b>, <span class="ar" style="display:inline;font-size:1.1rem">فَضَلَ</span> kökünden ism-i tafdîldir; Türkçedeki <b>“efdal”</b> (en üstün) kelimesi de aynı köktendir.</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <span class="label">9. Konuşma Soruları</span>
+          <div class="q">
+            <span class="q-lvl">A2 Sorusu</span>
+            <p class="ar">مَا مِنَ الْأَفْضَلِ أَنْ نَفْعَلَهُ فِي الْعُطْلَةِ؟</p>
+            <p class="q-tr">Tatilde ne yapmamız daha iyi olur?</p>
+          </div>
+        </div>
+
+      </article>
+    </main>
+
+    <aside class="side">
+
+      <section class="panel">
+        <h2>Bu kartta ne yaptık?</h2>
+        <ol class="steps">
+          <li><span class="num">2</span><span><b>Başlık sağda:</b> Kart başlığı sağ tarafa yaslandı; rozet solda. Başlığın altında kısa anlam tekrarı <b>yok</b>.</span></li>
+          <li><span class="num">3</span><span><b>Yapı:</b> Sarf yerine olumlu ve olumsuz iki formül; iki sütunda yan yana.</span></li>
+          <li><span class="num">4–5</span><span><b>Anlam bir kez:</b> Yalnızca burada. Sefiller kartındaki gibi “başlık altında kısa anlam + ayrı anlam kutusu” tekrarı kaldırıldı.</span></li>
+          <li><span class="num">6</span><span><b>Edatlar:</b> <span class="ar" style="display:inline">مِنْ</span>, <span class="ar" style="display:inline">أَنْ</span> ve <span class="ar" style="display:inline">أَلَّا</span> mini tabloda; tablo sağa yaslı.</span></li>
+          <li><span class="num">8</span><span><b>İki kullanım:</b> Örnekler iki sütunda: solda olumsuz (<span class="ar" style="display:inline">أَلَّا</span>), sağda olumlu (<span class="ar" style="display:inline">أَنْ</span>).</span></li>
+          <li><span class="num">—</span><span><b>Sözlük / Ek Kullanım yok:</b> Bu kalıbın ayrı sözlük maddesi ve kaynaklı ek kullanımı yok; numara kaydı.</span></li>
+          <li><span class="num">9</span><span><b>Sorular:</b> A2 sorusu kalıbı doğal kullanıyor. B1 sorusu kalıbın kullanımına uymadığı için çıkarıldı; zorlama soru yazılmadı.</span></li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>Numaralar nasıl kayar?</h2>
+        <table class="shift">
+          <thead><tr><th>Kartta olan</th><th>Numaralar</th></tr></thead>
+          <tbody>
+            <tr><td>Sözlük + Ek Kullanım</td><td>8 → 9 Sözlük → 10 Ek Kullanım → Ek Bilgi → 11 Sorular</td></tr>
+            <tr><td>Yalnız Ek Kullanım</td><td>8 → 9 Ek Kullanım → Ek Bilgi → 10 Sorular</td></tr>
+            <tr><td>İkisi de yok</td><td>8 → Ek Bilgi → 9 Sorular</td></tr>
+          </tbody>
+        </table>
+        <p class="tagline">Kural: numara boşluğu bırakılmaz; Ek Bilgi her zaman numarasızdır.</p>
+      </section>
+
+      <section class="panel warn">
+        <h2>Zıt anlam uydurulmadı</h2>
+        <p>Önceki örnekteki uydurma zıt anlam kaldırıldı.</p>
+        <p>Bu kalıbın yerleşik bir zıt kalıbı olmadığı için “Zıt Anlam” alanı boş bırakıldı. Uydurma karşılık yazılmaz.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Kalıp ≠ deyim</h2>
+        <p><b>Kalıp:</b> Günlük dilde kurulan yapı. İçine yeni fiil girebilir.</p>
+        <p class="ar" style="font-size:1.05rem;margin:-2px 0 8px">مِنَ الْأَفْضَلِ أَنْ نَبْدَأَ.</p>
+        <p><b>Deyim/atasözü:</b> Anlamı kalıplaşmış, parçaları değiştirilemeyen ifade.</p>
+        <p class="ar" style="font-size:1.05rem;margin:-2px 0 0">أَقَامَ الدُّنْيَا وَأَقْعَدَهَا.</p>
+      </section>
+
+    </aside>
+  </div>
+</div>
+</body>
+</html>

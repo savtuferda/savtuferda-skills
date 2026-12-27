@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ŞİİR BAŞLIĞI}} — Şiir Tahlili</title>
+<style>
+  @font-face{font-family:"Amiri";src:url("assets/fonts/amiri-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Amiri";src:url("assets/fonts/amiri-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+  :root{
+    --bg:#f5f1e8; --paper:#fffdf8; --ink:#2b2a26; --muted:#6b665c;
+    --line:#ded4c2; --green:#3c5545; --gold:#96743a; --soft:#f8f3e7;
+    --comment:#a35a1e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Segoe UI",system-ui,Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+  header{background:var(--green);color:#f5efe2;padding:38px 0 40px;border-bottom:4px solid var(--gold)}
+  header h1{margin:0;direction:rtl;font-family:"Scheherazade New","Amiri",Georgia,serif;font-size:clamp(2.4rem,7vw,3.6rem)}
+  header .who{margin:4px 0 0;font-size:1.1rem}
+  header .lead{max-width:680px;margin:14px 0 0;color:#eee6d6}
+  nav{background:#fbf8f1;border-bottom:1px solid var(--line)}
+  nav ul{list-style:none;margin:0;padding:9px 0;display:flex;flex-wrap:wrap;gap:4px}
+  nav a{color:var(--green);text-decoration:none;font-size:.85rem;padding:5px 10px;border-radius:4px}
+  main{padding:34px 0 58px}
+  section{margin:0 0 46px}
+  h2{font-size:1.4rem;color:var(--green);margin:0 0 8px}
+  h3{font-size:1.05rem;margin:22px 0 6px}
+  p{margin:0 0 12px}
+  .tag{display:inline-block;font-size:.78rem;letter-spacing:.04em;border:1px solid #6f8a76;border-radius:3px;padding:2px 8px;margin-top:10px}
+  .poet{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:40px}
+  .poet h2{font-size:1.1rem;margin:0 0 8px}
+  .note-yorum{border-left:3px solid var(--comment);padding-left:12px;color:#6d4420;font-size:.95rem}
+  .quote{
+    position:relative;background:linear-gradient(180deg,#fffdf7,#f7eeda);
+    border:1px solid #d8c39a;border-radius:14px;
+    padding:32px 36px 28px;margin:22px 0 20px;
+    box-shadow:0 10px 30px rgba(90,70,35,.10),inset 0 0 0 3px rgba(255,255,255,.55);
+  }
+  .quote::before{
+    content:"";position:absolute;left:26px;right:26px;top:0;height:3px;
+    background:linear-gradient(90deg,transparent,#b08c46,transparent);
+  }
+  .quote .ar{
+    direction:rtl;text-align:center;margin:0 auto 10px;
+    font-family:"Amiri","Scheherazade New",Georgia,serif;
+    font-size:2rem;line-height:1.9;font-weight:700;color:#233a2c;
+  }
+  .quote .tr{
+    text-align:center;margin:18px auto 0;padding-top:16px;
+    border-top:1px solid rgba(150,116,58,.35);
+    font-family:Georgia,serif;font-style:normal;
+    font-size:1.05rem;line-height:1.75;color:#5f5748;
+  }
+  ul.pts{margin:6px 0 14px;padding-left:20px}
+  ul.pts li{margin:8px 0}
+  ul.pts b{color:var(--green)}
+  figure.photo{margin:18px 0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px}
+  figure.photo img{display:block;width:100%;height:auto;border-radius:4px}
+  figure.photo figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:6px;margin:0 0 8px}
+  details summary{cursor:pointer;padding:12px 15px;font-weight:600}
+  details .in{padding:12px 15px 14px}
+  footer{background:#eae4d6;border-top:1px solid var(--line);padding:24px 0;font-size:.85rem;color:#544f45}
+  footer ul{margin:8px 0 0;padding-left:18px}
+  @media (max-width:720px){
+    header{padding:26px 0 30px}
+    body{font-size:16px}
+    .quote{padding:24px 20px 20px;border-radius:12px}
+    .quote .ar{font-size:1.55rem;line-height:1.8}
+    .quote .tr{font-size:.98rem;margin-top:14px;padding-top:12px}
+  }
+  @media print{nav{display:none}body{background:#fff;font-size:11.5pt}header{background:#fff;color:#000;border-bottom:2px solid #000}*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <!-- Şiir başlığı; Arapça orijinal -->
+    <h1>{{ARAPÇA BAŞLIK}}</h1>
+    <!-- Şair ve divan/yıl; doğrulandıktan sonra -->
+    <p class="who">{{ŞAİR}} · {{DİVAN}}, {{YIL}}</p>
+    <p class="tag">{{KAPSAM: “şiirin ilk kıtası · 6 satır” gibi}}</p>
+    <!-- Kısa giriş: şiirin ne yaptığı; 2–3 cümle -->
+    <p class="lead">{{KISA GİRİŞ}}</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <ul>
+      <li><a href="#metin">Metin ve yapı</a></li>
+      <li><a href="#okuma">Okuma</a></li>
+      <li><a href="#zor">Zor yerler</a></li>
+      <li><a href="#sonuc">Sonuç</a></li>
+      <li><a href="#kaynaklar">Kaynaklar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<aside class="poet">
+  <h2>Şair</h2>
+  <ul class="pts">
+    <li>{{DOĞUM / 1948 / SÜRGÜN}}</li>
+    <li>{{TUTUKLAMALAR — yer ve makam}}</li>
+    <li>{{DİVAN / DÖNEM}}</li>
+    <li>{{ÖLÜM / MİRAS}}</li>
+  </ul>
+</aside>
+
+<!-- 1. METİN VE YAPI -->
+<section id="metin">
+  <h2>Metin ve yapı</h2>
+  <p>{{YAPI TEZİ: 1 paragraf}}</p>
+  <!-- Her hareket için bir blok; satır aralığı ver -->
+  <div class="quote">
+    <p class="ar">{{ARAPÇA SATIRLAR}}</p>
+    <p class="tr">{{TÜRKÇE ÇEVİRİ}}</p>
+  </div>
+  <ul class="pts">
+    <li><b>{{HAREKET 1}}:</b> {{AÇIKLAMA}}</li>
+    <li><b>{{HAREKET 2}}:</b> {{AÇIKLAMA}}</li>
+  </ul>
+</section>
+
+<!-- 2. OKUMA -->
+<section id="okuma">
+  <h2>Okuma</h2>
+  <!-- Satır satır veya tematik; her bölümde Arapça + çeviri + açıklama -->
+  <h3>{{ALT BAŞLIK}}</h3>
+  <div class="quote">
+    <p class="ar">{{ARAPÇA}}</p>
+    <p class="tr">{{ÇEVİRİ}}</p>
+  </div>
+  <p>{{AÇIKLAMA: 1–3 cümle; metnin söylediği}}</p>
+  <p class="note-yorum"><b>Yorum:</b> {{varsa yorum; yoksa bu satırı sil}}</p>
+</section>
+
+<!-- İsteğe bağlı görsel: lisans + künye zorunlu -->
+<!--
+<section>
+  <figure class="photo">
+    <img src="assets/..." alt="...">
+    <figcaption>{{AÇIKLAMA}}. Foto: {{FOTOĞRAFÇI}}, {{LİSANS}}, Wikimedia Commons.</figcaption>
+  </figure>
+</section>
+-->
+
+<!-- 3. ZOR YERLER -->
+<section id="zor">
+  <h2>Zor yerler</h2>
+  <details open>
+    <summary>{{ZOR SORU / KELİME}}</summary>
+    <div class="in"><p>{{İKİ OKUMA}}</p></div>
+  </details>
+  <details>
+    <summary>{{ZOR SORU / KELİME}}</summary>
+    <div class="in"><p>{{İKİ OKUMA}}</p></div>
+  </details>
+</section>
+
+<!-- 4. SONUÇ -->
+<section id="sonuc">
+  <h2>Sonuç</h2>
+  <p>{{3–5 ANA İDDİA; metin vs yorum ayrımı korunmuş}}</p>
+</section>
+
+</main>
+
+<footer id="kaynaklar">
+  <div class="wrap">
+    <b>Kaynaklar</b>
+    <ul>
+      <li>Metin: {{ŞAİR}}, <em>{{DİVAN}}</em>, {{YAYINEVİ}}, {{YIL}}, s. {{SAYFA}}.</li>
+      <li>Atıf/bağlam: {{KAYNAK}}</li>
+      <li>Görsel/ses: {{LİSANS VE KÜNYE}}</li>
+    </ul>
+    <p>{{DOĞRULANAMAYAN / AÇIK KALAN NOT}}</p>
+  </div>
+</footer>
+
+</body>
+</html>

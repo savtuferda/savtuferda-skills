@@ -1,0 +1,12 @@
+{
+  "name": "arapca-kelime-panosu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Arabic lesson panel: JSON -> single-file HTML builder and browser QA.",
+  "scripts": {
+    "qa": "node scripts/qa.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.0"
+  }
+}

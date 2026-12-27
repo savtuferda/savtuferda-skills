@@ -1,0 +1,12 @@
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+
+# Generated QA output
+qa/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
